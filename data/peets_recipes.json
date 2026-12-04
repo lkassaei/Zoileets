@@ -1,0 +1,5258 @@
+{
+  "source": "2026_BeverageNutritional_Holiday_Seasonal_2026.11.02.pdf",
+  "method": "For each drink and size, the six milk versions share one recipe, so label = milk_oz x per-oz milk nutrition + a shared non-milk base. milk_oz and the base are solved by weighted least squares (weights = 1/rounding step^2 per label field). The base is then split into listed ingredients (shots, pumps, whip, protein) by integer search. Anything the PDF has no ingredient line for (chai, matcha, frappe base, honey, etc.) is reported as other_component with its nutrition.",
+  "units": {
+    "milk_oz": "fluid oz (rounded to 0.5)",
+    "pumps": "count",
+    "espresso_shots": "count"
+  },
+  "per_oz_milk_nutrition": {
+    "2%": {
+      "calories": 14.81,
+      "fat_calories": 5.21,
+      "fat_g": 0.57,
+      "saturated_fat_g": 0.35,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 2.32,
+      "sodium_mg": 15.44,
+      "carbs_g": 1.46,
+      "fiber_g": 0.0,
+      "sugar_g": 1.29,
+      "protein_g": 1.03
+    },
+    "almond": {
+      "calories": 8.49,
+      "fat_calories": 4.63,
+      "fat_g": 0.53,
+      "saturated_fat_g": 0.02,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 17.18,
+      "carbs_g": 0.76,
+      "fiber_g": 0.11,
+      "sugar_g": 0.63,
+      "protein_g": 0.2
+    },
+    "nonfat": {
+      "calories": 10.72,
+      "fat_calories": 0.63,
+      "fat_g": 0.07,
+      "saturated_fat_g": 0.04,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.56,
+      "sodium_mg": 15.49,
+      "carbs_g": 1.48,
+      "fiber_g": 0.0,
+      "sugar_g": 1.48,
+      "protein_g": 1.05
+    },
+    "whole": {
+      "calories": 19.21,
+      "fat_calories": 9.17,
+      "fat_g": 1.03,
+      "saturated_fat_g": 0.63,
+      "trans_fat_g": 0.03,
+      "cholesterol_mg": 4.34,
+      "sodium_mg": 15.06,
+      "carbs_g": 1.51,
+      "fiber_g": 0.0,
+      "sugar_g": 1.42,
+      "protein_g": 1.02
+    },
+    "oat": {
+      "calories": 18.1,
+      "fat_calories": 9.6,
+      "fat_g": 1.05,
+      "saturated_fat_g": 0.11,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 12.84,
+      "carbs_g": 1.96,
+      "fiber_g": 0.0,
+      "sugar_g": 0.72,
+      "protein_g": 0.37
+    },
+    "ripple": {
+      "calories": 12.64,
+      "fat_calories": 8.93,
+      "fat_g": 0.96,
+      "saturated_fat_g": 0.1,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 16.55,
+      "carbs_g": 0.63,
+      "fiber_g": 0.0,
+      "sugar_g": 0.63,
+      "protein_g": 0.24
+    }
+  },
+  "per_oz_milk_note": "Calibrated from the PDF's Steamed Milk rows (pure milk), scaled to the PDF's per-oz dairy values. The PDF's own per-oz table is rounded to whole grams, which skews sugar and carbs.",
+  "steamed_milk_oz_by_size": {
+    "Kid's": 8.3,
+    "S": 11.4,
+    "M": 15.6,
+    "L": 18.8
+  },
+  "ingredient_units": {
+    "espresso_shots": {
+      "calories": 8.21,
+      "fat_calories": 0.0,
+      "fat_g": 0.0,
+      "saturated_fat_g": 0.0,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 0.0,
+      "carbs_g": 1.36,
+      "fiber_g": 0.0,
+      "sugar_g": 0.0,
+      "protein_g": 0.36
+    },
+    "monin_syrup_pumps": {
+      "calories": 30.0,
+      "fat_calories": 0.0,
+      "fat_g": 0.0,
+      "saturated_fat_g": 0.0,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 0.0,
+      "carbs_g": 7.0,
+      "fiber_g": 0.0,
+      "sugar_g": 7.0,
+      "protein_g": 0.0
+    },
+    "monin_sf_syrup_pumps": {
+      "calories": 0.0,
+      "fat_calories": 0.0,
+      "fat_g": 0.0,
+      "saturated_fat_g": 0.0,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 0.0,
+      "carbs_g": 2.0,
+      "fiber_g": 0.0,
+      "sugar_g": 0.0,
+      "protein_g": 0.0
+    },
+    "caramel_sauce_pumps": {
+      "calories": 60.0,
+      "fat_calories": 0.0,
+      "fat_g": 0.0,
+      "saturated_fat_g": 0.0,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 15.0,
+      "carbs_g": 14.0,
+      "fiber_g": 0.0,
+      "sugar_g": 11.0,
+      "protein_g": 0.0
+    },
+    "chocolate_sauce_pumps": {
+      "calories": 50.0,
+      "fat_calories": 10.0,
+      "fat_g": 1.0,
+      "saturated_fat_g": 0.5,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 0.0,
+      "carbs_g": 13.0,
+      "fiber_g": 1.0,
+      "sugar_g": 9.0,
+      "protein_g": 1.0
+    },
+    "white_chocolate_sauce_pumps": {
+      "calories": 50.0,
+      "fat_calories": 0.0,
+      "fat_g": 0.0,
+      "saturated_fat_g": 0.0,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 30.0,
+      "carbs_g": 12.0,
+      "fiber_g": 0.0,
+      "sugar_g": 12.0,
+      "protein_g": 1.0
+    },
+    "simple_syrup_pumps": {
+      "calories": 20.0,
+      "fat_calories": 0.0,
+      "fat_g": 0.0,
+      "saturated_fat_g": 0.0,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 0.0,
+      "carbs_g": 6.0,
+      "fiber_g": 0.0,
+      "sugar_g": 6.0,
+      "protein_g": 0.0
+    },
+    "puree_pumps": {
+      "calories": 50.0,
+      "fat_calories": 0.0,
+      "fat_g": 0.0,
+      "saturated_fat_g": 0.0,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 30.0,
+      "carbs_g": 13.0,
+      "fiber_g": 0.0,
+      "sugar_g": 13.0,
+      "protein_g": 0.0
+    },
+    "whipped_cream": {
+      "calories": 100.0,
+      "fat_calories": 90.0,
+      "fat_g": 10.0,
+      "saturated_fat_g": 6.0,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 30.0,
+      "sodium_mg": 5.0,
+      "carbs_g": 3.0,
+      "fiber_g": 0.0,
+      "sugar_g": 3.0,
+      "protein_g": 1.0
+    },
+    "whey_protein_scoops": {
+      "calories": 70.0,
+      "fat_calories": 5.0,
+      "fat_g": 1.0,
+      "saturated_fat_g": 0.0,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 10.0,
+      "sodium_mg": 45.0,
+      "carbs_g": 3.0,
+      "fiber_g": 0.0,
+      "sugar_g": 1.0,
+      "protein_g": 14.0
+    },
+    "peppermint_crunchies": {
+      "calories": 5.0,
+      "fat_calories": 0.0,
+      "fat_g": 0.0,
+      "saturated_fat_g": 0.0,
+      "trans_fat_g": 0.0,
+      "cholesterol_mg": 0.0,
+      "sodium_mg": 0.0,
+      "carbs_g": 1.0,
+      "fiber_g": 0.0,
+      "sugar_g": 1.0,
+      "protein_g": 0.0
+    }
+  },
+  "recipes": [
+    {
+      "name": "American Flat White",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.52,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.0
+      },
+      "formula": "10.5 oz milk + 2 shots"
+    },
+    {
+      "name": "American Flat White",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.44,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 2.5
+      },
+      "formula": "12.5 oz milk + 2 shots"
+    },
+    {
+      "name": "American Flat White",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 14.5,
+      "milk_oz_exact": 14.71,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 1.8
+      },
+      "formula": "14.5 oz milk + 3 shots"
+    },
+    {
+      "name": "Americano",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 1,
+        "mean_abs_error_kcal": 1.4
+      },
+      "formula": "2 shots"
+    },
+    {
+      "name": "Americano",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.4
+      },
+      "formula": "3 shots"
+    },
+    {
+      "name": "Americano",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.4
+      },
+      "formula": "3 shots"
+    },
+    {
+      "name": "Brewed Tea",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 0.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.0,
+        "carbs_g": 1.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Brewed Tea",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 0.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 15.0,
+        "carbs_g": 1.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Brewed Tea",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 5.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 20.0,
+        "carbs_g": 2.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Caffe Macchiato",
+      "temp": "hot",
+      "size": "Single",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.19,
+      "espresso_shots": 1,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 4.3
+      },
+      "formula": "1 shot"
+    },
+    {
+      "name": "Caffe Macchiato",
+      "temp": "hot",
+      "size": "Double",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.12,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 3.6
+      },
+      "formula": "2 shots"
+    },
+    {
+      "name": "Caffe Macchiato",
+      "temp": "hot",
+      "size": "Triple",
+      "milk_oz": 0.5,
+      "milk_oz_exact": 0.5,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 1.9
+      },
+      "formula": "0.5 oz milk + 3 shots"
+    },
+    {
+      "name": "Caffe con Panna",
+      "temp": "hot",
+      "size": "Single",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 1,
+      "whipped_cream": 0.25,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 6.8
+      },
+      "formula": "1 shot + 0.25 portion whipped cream"
+    },
+    {
+      "name": "Caffe con Panna",
+      "temp": "hot",
+      "size": "Double",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 2,
+      "whipped_cream": 0.25,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 9,
+        "mean_abs_error_kcal": 8.6
+      },
+      "formula": "2 shots + 0.25 portion whipped cream"
+    },
+    {
+      "name": "Caffe con Panna",
+      "temp": "hot",
+      "size": "Triple",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 3,
+      "whipped_cream": 0.5,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 4.6
+      },
+      "formula": "3 shots + 0.5 portion whipped cream"
+    },
+    {
+      "name": "Café Au Lait",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 3.5,
+      "milk_oz_exact": 3.29,
+      "other_component": "drip coffee",
+      "other_component_nutrition": {
+        "calories": 0.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 2.6,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 3.2
+      },
+      "formula": "3.5 oz milk + drip coffee"
+    },
+    {
+      "name": "Café Au Lait",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 4.0,
+      "milk_oz_exact": 4.2,
+      "other_component": "drip coffee",
+      "other_component_nutrition": {
+        "calories": 4.6,
+        "fat_calories": 0.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 6.1,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.4
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.2
+      },
+      "formula": "4 oz milk + drip coffee"
+    },
+    {
+      "name": "Café Au Lait",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.37,
+      "other_component": "drip coffee",
+      "other_component_nutrition": {
+        "calories": 1.5,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.2,
+        "sodium_mg": 6.3,
+        "carbs_g": 0.0,
+        "fiber_g": 0.1,
+        "sugar_g": 0.0,
+        "protein_g": 0.5
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 2.4
+      },
+      "formula": "5.5 oz milk + drip coffee"
+    },
+    {
+      "name": "Café Cortado",
+      "temp": "hot",
+      "size": null,
+      "milk_oz": 3.0,
+      "milk_oz_exact": 3.22,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.9
+      },
+      "formula": "3 oz milk + 2 shots"
+    },
+    {
+      "name": "Cappuccino",
+      "temp": "hot",
+      "size": "Traditional",
+      "milk_oz": 4.5,
+      "milk_oz_exact": 4.28,
+      "espresso_shots": 1,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 5.4
+      },
+      "formula": "4.5 oz milk + 1 shot"
+    },
+    {
+      "name": "Cappuccino",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 7.5,
+      "milk_oz_exact": 7.4,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 3.1
+      },
+      "formula": "7.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Cappuccino",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 8.5,
+      "milk_oz_exact": 8.28,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 1.8
+      },
+      "formula": "8.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Cappuccino",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 9.5,
+      "milk_oz_exact": 9.3,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 5.9
+      },
+      "formula": "9.5 oz milk + 3 shots"
+    },
+    {
+      "name": "Caramel Coffee-Free Frappe",
+      "temp": "frappe",
+      "size": "S",
+      "milk_oz": 5.0,
+      "milk_oz_exact": 5.25,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 239.9,
+        "fat_calories": 1.6,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.1,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.4,
+        "sodium_mg": 50.7,
+        "carbs_g": 60.2,
+        "fiber_g": 0.1,
+        "sugar_g": 52.4,
+        "protein_g": 0.7
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 20,
+        "mean_abs_error_kcal": 7.9
+      },
+      "formula": "5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Caramel Coffee-Free Frappe",
+      "temp": "frappe",
+      "size": "M",
+      "milk_oz": 6.0,
+      "milk_oz_exact": 6.13,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 287.5,
+        "fat_calories": 1.0,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.1,
+        "sodium_mg": 52.0,
+        "carbs_g": 72.5,
+        "fiber_g": 0.1,
+        "sugar_g": 64.5,
+        "protein_g": 1.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 14,
+        "mean_abs_error_kcal": 5.5
+      },
+      "formula": "6 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Caramel Coffee-Free Frappe",
+      "temp": "frappe",
+      "size": "L",
+      "milk_oz": 9.5,
+      "milk_oz_exact": 9.37,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 387.2,
+        "fat_calories": 0.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.2,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 68.7,
+        "carbs_g": 98.8,
+        "fiber_g": 0.0,
+        "sugar_g": 87.7,
+        "protein_g": 1.4
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 11,
+        "mean_abs_error_kcal": 7.1
+      },
+      "formula": "9.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Caramel Frappe",
+      "temp": "frappe",
+      "size": "S",
+      "milk_oz": 3.5,
+      "milk_oz_exact": 3.37,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 242.8,
+        "fat_calories": 0.2,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.1,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 46.3,
+        "carbs_g": 61.3,
+        "fiber_g": 0.1,
+        "sugar_g": 52.4,
+        "protein_g": 1.5
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 14,
+        "mean_abs_error_kcal": 7.4
+      },
+      "formula": "3.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Caramel Frappe",
+      "temp": "frappe",
+      "size": "M",
+      "milk_oz": 4.5,
+      "milk_oz_exact": 4.51,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 286.8,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.2,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 46.2,
+        "carbs_g": 73.0,
+        "fiber_g": 0.1,
+        "sugar_g": 64.0,
+        "protein_g": 1.4
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 7.5
+      },
+      "formula": "4.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Caramel Frappe",
+      "temp": "frappe",
+      "size": "L",
+      "milk_oz": 6.0,
+      "milk_oz_exact": 6.22,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 397.9,
+        "fat_calories": 2.1,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 67.3,
+        "carbs_g": 100.7,
+        "fiber_g": 0.1,
+        "sugar_g": 87.9,
+        "protein_g": 2.4
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 14,
+        "mean_abs_error_kcal": 4.9
+      },
+      "formula": "6 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Caramel Latte",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.36,
+      "espresso_shots": 2,
+      "caramel_sauce_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 9,
+        "mean_abs_error_kcal": 6.7
+      },
+      "formula": "10.5 oz milk + 2 shots + 2 pumps caramel sauce"
+    },
+    {
+      "name": "Caramel Latte",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.37,
+      "espresso_shots": 2,
+      "caramel_sauce_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 3.0
+      },
+      "formula": "12.5 oz milk + 2 shots + 2 pumps caramel sauce"
+    },
+    {
+      "name": "Caramel Latte",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 14.5,
+      "milk_oz_exact": 14.67,
+      "espresso_shots": 3,
+      "caramel_sauce_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 4.4
+      },
+      "formula": "14.5 oz milk + 3 shots + 3 pumps caramel sauce"
+    },
+    {
+      "name": "Caramel Macchiato",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.42,
+      "espresso_shots": 2,
+      "caramel_sauce_pumps": 2,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 12,
+        "mean_abs_error_kcal": 8.4
+      },
+      "formula": "10.5 oz milk + 2 shots + 2 pumps Monin syrup + 2 pumps caramel sauce"
+    },
+    {
+      "name": "Caramel Macchiato",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.7,
+      "espresso_shots": 2,
+      "caramel_sauce_pumps": 2,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 6.4
+      },
+      "formula": "12.5 oz milk + 2 shots + 2 pumps Monin syrup + 2 pumps caramel sauce"
+    },
+    {
+      "name": "Caramel Macchiato",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 14.5,
+      "milk_oz_exact": 14.64,
+      "espresso_shots": 3,
+      "caramel_sauce_pumps": 3,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 9.2
+      },
+      "formula": "14.5 oz milk + 3 shots + 2 pumps Monin syrup + 3 pumps caramel sauce"
+    },
+    {
+      "name": "Chai Frappe",
+      "temp": "frappe",
+      "size": "S",
+      "milk_oz": 3.0,
+      "milk_oz_exact": 3.11,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 148.1,
+        "fat_calories": 0.2,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.2,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.3,
+        "carbs_g": 37.8,
+        "fiber_g": 0.1,
+        "sugar_g": 36.0,
+        "protein_g": 0.1
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 18,
+        "mean_abs_error_kcal": 7.8
+      },
+      "formula": "3 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Chai Frappe",
+      "temp": "frappe",
+      "size": "M",
+      "milk_oz": 4.5,
+      "milk_oz_exact": 4.48,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 188.9,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.2,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 6.7,
+        "carbs_g": 49.8,
+        "fiber_g": 0.1,
+        "sugar_g": 47.9,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 5.8
+      },
+      "formula": "4.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Chai Frappe",
+      "temp": "frappe",
+      "size": "L",
+      "milk_oz": 6.5,
+      "milk_oz_exact": 6.39,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 264.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 9.0,
+        "carbs_g": 68.9,
+        "fiber_g": 0.9,
+        "sugar_g": 65.9,
+        "protein_g": 0.3
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 6.0
+      },
+      "formula": "6.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Chai Latte",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 8.5,
+      "milk_oz_exact": 8.43,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 78.6,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 19.5,
+        "fiber_g": 0.0,
+        "sugar_g": 17.8,
+        "protein_g": 0.2
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.8
+      },
+      "formula": "8.5 oz milk + chai concentrate"
+    },
+    {
+      "name": "Chai Latte",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.53,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 99.3,
+        "fat_calories": 0.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 24.3,
+        "fiber_g": 0.5,
+        "sugar_g": 22.3,
+        "protein_g": 0.3
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 2.0
+      },
+      "formula": "10.5 oz milk + chai concentrate"
+    },
+    {
+      "name": "Chai Latte",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.67,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 107.7,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 1.2,
+        "carbs_g": 26.5,
+        "fiber_g": 0.9,
+        "sugar_g": 23.9,
+        "protein_g": 0.2
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 4.2
+      },
+      "formula": "12.5 oz milk + chai concentrate"
+    },
+    {
+      "name": "Chocolate Caramel Swirl Frappe",
+      "temp": "frappe",
+      "size": "S",
+      "milk_oz": 3.0,
+      "milk_oz_exact": 3.17,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 262.3,
+        "fat_calories": 6.5,
+        "fat_g": 0.9,
+        "saturated_fat_g": 0.8,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 59.4,
+        "carbs_g": 65.4,
+        "fiber_g": 1.1,
+        "sugar_g": 54.9,
+        "protein_g": 1.9
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 6.1
+      },
+      "formula": "3 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Chocolate Caramel Swirl Frappe",
+      "temp": "frappe",
+      "size": "M",
+      "milk_oz": 4.0,
+      "milk_oz_exact": 4.07,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 311.3,
+        "fat_calories": 7.4,
+        "fat_g": 1.1,
+        "saturated_fat_g": 0.6,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.1,
+        "sodium_mg": 61.3,
+        "carbs_g": 77.5,
+        "fiber_g": 1.1,
+        "sugar_g": 67.0,
+        "protein_g": 2.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 16,
+        "mean_abs_error_kcal": 8.7
+      },
+      "formula": "4 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Chocolate Caramel Swirl Frappe",
+      "temp": "frappe",
+      "size": "L",
+      "milk_oz": 6.5,
+      "milk_oz_exact": 6.32,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 414.9,
+        "fat_calories": 8.1,
+        "fat_g": 0.9,
+        "saturated_fat_g": 0.7,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 75.8,
+        "carbs_g": 104.6,
+        "fiber_g": 1.0,
+        "sugar_g": 90.2,
+        "protein_g": 2.5
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 11,
+        "mean_abs_error_kcal": 6.0
+      },
+      "formula": "6.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Chocolate Coffee-Free Frappe",
+      "temp": "frappe",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.33,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 163.8,
+        "fat_calories": 9.4,
+        "fat_g": 1.1,
+        "saturated_fat_g": 0.7,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.3,
+        "sodium_mg": 34.5,
+        "carbs_g": 41.1,
+        "fiber_g": 1.9,
+        "sugar_g": 36.0,
+        "protein_g": 0.7
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 6.9
+      },
+      "formula": "5.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Chocolate Coffee-Free Frappe",
+      "temp": "frappe",
+      "size": "M",
+      "milk_oz": 6.5,
+      "milk_oz_exact": 6.36,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 207.7,
+        "fat_calories": 9.5,
+        "fat_g": 1.0,
+        "saturated_fat_g": 1.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 34.4,
+        "carbs_g": 53.2,
+        "fiber_g": 1.9,
+        "sugar_g": 47.9,
+        "protein_g": 0.7
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 15,
+        "mean_abs_error_kcal": 6.9
+      },
+      "formula": "6.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Chocolate Coffee-Free Frappe",
+      "temp": "frappe",
+      "size": "L",
+      "milk_oz": 9.5,
+      "milk_oz_exact": 9.46,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 302.6,
+        "fat_calories": 16.5,
+        "fat_g": 1.9,
+        "saturated_fat_g": 1.4,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 50.7,
+        "carbs_g": 76.7,
+        "fiber_g": 3.0,
+        "sugar_g": 67.9,
+        "protein_g": 1.5
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 4.8
+      },
+      "formula": "9.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Coconut Black Tie",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": null,
+      "milk_oz_exact": null,
+      "other_component": "Black Tie base (cold brew, half & half, sweetener)",
+      "other_component_nutrition": {
+        "calories": 160.0,
+        "fat_calories": 35.0,
+        "fat_g": 4.0,
+        "saturated_fat_g": 2.5,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 15.0,
+        "sodium_mg": 40.0,
+        "carbs_g": 29.0,
+        "fiber_g": 0.0,
+        "sugar_g": 29.0,
+        "protein_g": 3.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "half & half (amount not separable) + Black Tie base (cold brew, half & half, sweetener)",
+      "flags": [
+        "only a half & half version on the label; milk amount can't be separated from the base"
+      ]
+    },
+    {
+      "name": "Coconut Black Tie",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": null,
+      "milk_oz_exact": null,
+      "other_component": "Black Tie base (cold brew, half & half, sweetener)",
+      "other_component_nutrition": {
+        "calories": 190.0,
+        "fat_calories": 35.0,
+        "fat_g": 4.0,
+        "saturated_fat_g": 2.5,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 15.0,
+        "sodium_mg": 40.0,
+        "carbs_g": 36.0,
+        "fiber_g": 0.0,
+        "sugar_g": 36.0,
+        "protein_g": 3.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "half & half (amount not separable) + Black Tie base (cold brew, half & half, sweetener)",
+      "flags": [
+        "only a half & half version on the label; milk amount can't be separated from the base"
+      ]
+    },
+    {
+      "name": "Coconut Black Tie",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": null,
+      "milk_oz_exact": null,
+      "other_component": "Black Tie base (cold brew, half & half, sweetener)",
+      "other_component_nutrition": {
+        "calories": 220.0,
+        "fat_calories": 35.0,
+        "fat_g": 4.0,
+        "saturated_fat_g": 2.5,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 15.0,
+        "sodium_mg": 45.0,
+        "carbs_g": 43.0,
+        "fiber_g": 0.0,
+        "sugar_g": 43.0,
+        "protein_g": 3.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "half & half (amount not separable) + Black Tie base (cold brew, half & half, sweetener)",
+      "flags": [
+        "only a half & half version on the label; milk amount can't be separated from the base"
+      ]
+    },
+    {
+      "name": "Coffee Frappe",
+      "temp": "frappe",
+      "size": "S",
+      "milk_oz": 3.0,
+      "milk_oz_exact": 3.12,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 101.4,
+        "fat_calories": 0.2,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.2,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.2,
+        "carbs_g": 26.1,
+        "fiber_g": 0.1,
+        "sugar_g": 24.1,
+        "protein_g": 0.5
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 14,
+        "mean_abs_error_kcal": 7.8
+      },
+      "formula": "3 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Coffee Frappe",
+      "temp": "frappe",
+      "size": "M",
+      "milk_oz": 4.5,
+      "milk_oz_exact": 4.51,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 141.9,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.2,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 4.6,
+        "carbs_g": 37.8,
+        "fiber_g": 0.1,
+        "sugar_g": 35.9,
+        "protein_g": 0.4
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 11,
+        "mean_abs_error_kcal": 5.8
+      },
+      "formula": "4.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Coffee Frappe",
+      "temp": "frappe",
+      "size": "L",
+      "milk_oz": 6.5,
+      "milk_oz_exact": 6.41,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 193.6,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 7.8,
+        "carbs_g": 51.0,
+        "fiber_g": 0.0,
+        "sugar_g": 48.1,
+        "protein_g": 0.5
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 6.0
+      },
+      "formula": "6.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Cold Brew",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 0.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Cold Brew",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 0.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 5.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Cold Brew",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 0.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Cold Brew Oat Latte",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 4.0,
+      "milk_oz_exact": 4.22,
+      "other_component": "cold brew + sweetener",
+      "other_component_nutrition": {
+        "calories": 64.3,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.8,
+        "sodium_mg": 0.0,
+        "carbs_g": 14.8,
+        "fiber_g": 0.0,
+        "sugar_g": 14.0,
+        "protein_g": 0.4
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.4
+      },
+      "formula": "4 oz milk + cold brew + sweetener"
+    },
+    {
+      "name": "Cold Brew Oat Latte",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 6.5,
+      "milk_oz_exact": 6.3,
+      "other_component": "cold brew + sweetener",
+      "other_component_nutrition": {
+        "calories": 93.6,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 22.6,
+        "fiber_g": 0.0,
+        "sugar_g": 21.0,
+        "protein_g": 0.6
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 3.3
+      },
+      "formula": "6.5 oz milk + cold brew + sweetener"
+    },
+    {
+      "name": "Cold Brew Oat Latte",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 8.5,
+      "milk_oz_exact": 8.34,
+      "other_component": "cold brew + sweetener",
+      "other_component_nutrition": {
+        "calories": 128.3,
+        "fat_calories": 0.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 30.7,
+        "fiber_g": 0.0,
+        "sugar_g": 27.9,
+        "protein_g": 1.1
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.5
+      },
+      "formula": "8.5 oz milk + cold brew + sweetener"
+    },
+    {
+      "name": "Drip Coffee",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 0.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 5.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Drip Coffee",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 0.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 1.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Drip Coffee",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 5.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 1.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Espresso",
+      "temp": "hot",
+      "size": "Single",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 1,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 2,
+        "mean_abs_error_kcal": 1.8
+      },
+      "formula": "1 shot"
+    },
+    {
+      "name": "Espresso",
+      "temp": "hot",
+      "size": "Double",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 1,
+        "mean_abs_error_kcal": 1.4
+      },
+      "formula": "2 shots"
+    },
+    {
+      "name": "Espresso",
+      "temp": "hot",
+      "size": "Triple",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.4
+      },
+      "formula": "3 shots"
+    },
+    {
+      "name": "Espresso Chai Latte",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 8.5,
+      "milk_oz_exact": 8.31,
+      "espresso_shots": 2,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 72.3,
+        "fat_calories": 0.5,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 3.5,
+        "carbs_g": 18.1,
+        "fiber_g": 0.0,
+        "sugar_g": 17.9,
+        "protein_g": 0.2
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.7
+      },
+      "formula": "8.5 oz milk + 2 shots + chai concentrate"
+    },
+    {
+      "name": "Espresso Chai Latte",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.46,
+      "espresso_shots": 2,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 91.7,
+        "fat_calories": 0.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 3.3,
+        "carbs_g": 23.1,
+        "fiber_g": 0.4,
+        "sugar_g": 22.4,
+        "protein_g": 0.1
+      },
+      "calorie_check": {
+        "label_rows_checked": 5,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 1.4
+      },
+      "formula": "10.5 oz milk + 2 shots + chai concentrate",
+      "label_anomalies": [
+        "almond version doesn't fit the shared recipe (likely a label error); excluded"
+      ]
+    },
+    {
+      "name": "Espresso Chai Latte",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.6,
+      "espresso_shots": 3,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 90.7,
+        "fat_calories": 0.0,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.1,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 2.2,
+        "carbs_g": 23.5,
+        "fiber_g": 0.9,
+        "sugar_g": 24.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 3.2
+      },
+      "formula": "12.5 oz milk + 3 shots + chai concentrate"
+    },
+    {
+      "name": "Espresso Frappe",
+      "temp": "frappe",
+      "size": "S",
+      "milk_oz": 3.0,
+      "milk_oz_exact": 3.18,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 110.5,
+        "fat_calories": 1.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.2,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.9,
+        "carbs_g": 27.2,
+        "fiber_g": 0.1,
+        "sugar_g": 23.9,
+        "protein_g": 0.9
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 15,
+        "mean_abs_error_kcal": 7.8
+      },
+      "formula": "3 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Espresso Frappe",
+      "temp": "frappe",
+      "size": "M",
+      "milk_oz": 4.5,
+      "milk_oz_exact": 4.45,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 149.4,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.2,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 8.1,
+        "carbs_g": 39.0,
+        "fiber_g": 0.1,
+        "sugar_g": 35.9,
+        "protein_g": 0.8
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 9,
+        "mean_abs_error_kcal": 5.8
+      },
+      "formula": "4.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Espresso Frappe",
+      "temp": "frappe",
+      "size": "L",
+      "milk_oz": 6.5,
+      "milk_oz_exact": 6.47,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 202.8,
+        "fat_calories": 0.5,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.2,
+        "carbs_g": 52.9,
+        "fiber_g": 0.0,
+        "sugar_g": 47.8,
+        "protein_g": 1.5
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 6.0
+      },
+      "formula": "6.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Grapefruit Sparkling Cold Brew",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 120.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 65.0,
+        "carbs_g": 30.0,
+        "fiber_g": 1.0,
+        "sugar_g": 27.0,
+        "protein_g": 1.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Havana Cappuccino",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.2,
+      "espresso_shots": 2,
+      "other_component": "Havana flavoring (contains dairy)",
+      "other_component_nutrition": {
+        "calories": 114.5,
+        "fat_calories": 25.9,
+        "fat_g": 3.2,
+        "saturated_fat_g": 1.7,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 9.7,
+        "sodium_mg": 39.0,
+        "carbs_g": 19.8,
+        "fiber_g": 0.0,
+        "sugar_g": 19.6,
+        "protein_g": 2.8
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 2.9
+      },
+      "formula": "7 oz milk + 2 shots + Havana flavoring (contains dairy)"
+    },
+    {
+      "name": "Havana Cappuccino",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 8.0,
+      "milk_oz_exact": 8.23,
+      "espresso_shots": 2,
+      "other_component": "Havana flavoring (contains dairy)",
+      "other_component_nutrition": {
+        "calories": 113.3,
+        "fat_calories": 28.5,
+        "fat_g": 3.1,
+        "saturated_fat_g": 1.7,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 10.1,
+        "sodium_mg": 38.0,
+        "carbs_g": 19.9,
+        "fiber_g": 0.0,
+        "sugar_g": 19.7,
+        "protein_g": 2.8
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 3.6
+      },
+      "formula": "8 oz milk + 2 shots + Havana flavoring (contains dairy)"
+    },
+    {
+      "name": "Havana Cappuccino",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 9.5,
+      "milk_oz_exact": 9.57,
+      "espresso_shots": 3,
+      "other_component": "Havana flavoring (contains dairy)",
+      "other_component_nutrition": {
+        "calories": 164.8,
+        "fat_calories": 40.0,
+        "fat_g": 4.5,
+        "saturated_fat_g": 2.7,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 14.3,
+        "sodium_mg": 54.0,
+        "carbs_g": 29.0,
+        "fiber_g": 0.0,
+        "sugar_g": 29.1,
+        "protein_g": 4.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 9,
+        "mean_abs_error_kcal": 2.1
+      },
+      "formula": "9.5 oz milk + 3 shots + Havana flavoring (contains dairy)"
+    },
+    {
+      "name": "Hazelnut Mocha",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 8.5,
+      "milk_oz_exact": 8.56,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 2.7
+      },
+      "formula": "8.5 oz milk + 2 shots + 2 pumps Monin syrup + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Hazelnut Mocha",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 11.5,
+      "milk_oz_exact": 11.5,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 4.2
+      },
+      "formula": "11.5 oz milk + 2 shots + 3 pumps Monin syrup + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Hazelnut Mocha",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 12.0,
+      "milk_oz_exact": 12.09,
+      "espresso_shots": 3,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 3,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.7
+      },
+      "formula": "12 oz milk + 3 shots + 4 pumps Monin syrup + 3 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Holiday Spice Latte (no crunchies)",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.61,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 9,
+        "mean_abs_error_kcal": 6.7
+      },
+      "formula": "10.5 oz milk + 2 shots + 3 pumps Monin syrup"
+    },
+    {
+      "name": "Holiday Spice Latte (no crunchies)",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.43,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 14,
+        "mean_abs_error_kcal": 8.0
+      },
+      "formula": "12.5 oz milk + 2 shots + 4 pumps Monin syrup"
+    },
+    {
+      "name": "Holiday Spice Latte (no crunchies)",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 14.5,
+      "milk_oz_exact": 14.64,
+      "espresso_shots": 3,
+      "monin_syrup_pumps": 5,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 9.2
+      },
+      "formula": "14.5 oz milk + 3 shots + 5 pumps Monin syrup"
+    },
+    {
+      "name": "Honey Cortado",
+      "temp": "hot",
+      "size": null,
+      "milk_oz": 2.5,
+      "milk_oz_exact": 2.43,
+      "espresso_shots": 2,
+      "other_component": "honey",
+      "other_component_nutrition": {
+        "calories": 56.3,
+        "fat_calories": 1.2,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.9,
+        "carbs_g": 13.6,
+        "fiber_g": 0.0,
+        "sugar_g": 13.7,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 2.0
+      },
+      "formula": "2.5 oz milk + 2 shots + honey"
+    },
+    {
+      "name": "Horchata Cold Brew Oat Latte",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 4.0,
+      "milk_oz_exact": 4.22,
+      "other_component": "cold brew + sweetener",
+      "other_component_nutrition": {
+        "calories": 64.3,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.8,
+        "sodium_mg": 0.0,
+        "carbs_g": 14.8,
+        "fiber_g": 0.0,
+        "sugar_g": 14.0,
+        "protein_g": 0.4
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.4
+      },
+      "formula": "4 oz milk + cold brew + sweetener"
+    },
+    {
+      "name": "Horchata Cold Brew Oat Latte",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 6.5,
+      "milk_oz_exact": 6.3,
+      "other_component": "cold brew + sweetener",
+      "other_component_nutrition": {
+        "calories": 93.6,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 22.6,
+        "fiber_g": 0.0,
+        "sugar_g": 21.0,
+        "protein_g": 0.6
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 3.3
+      },
+      "formula": "6.5 oz milk + cold brew + sweetener"
+    },
+    {
+      "name": "Horchata Cold Brew Oat Latte",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 8.5,
+      "milk_oz_exact": 8.34,
+      "other_component": "cold brew + sweetener",
+      "other_component_nutrition": {
+        "calories": 128.3,
+        "fat_calories": 0.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 30.7,
+        "fiber_g": 0.0,
+        "sugar_g": 27.9,
+        "protein_g": 1.1
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.5
+      },
+      "formula": "8.5 oz milk + cold brew + sweetener"
+    },
+    {
+      "name": "Horchata Oat Latte",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.61,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 9,
+        "mean_abs_error_kcal": 6.7
+      },
+      "formula": "10.5 oz milk + 2 shots + 3 pumps Monin syrup"
+    },
+    {
+      "name": "Horchata Oat Latte",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.43,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 14,
+        "mean_abs_error_kcal": 8.0
+      },
+      "formula": "12.5 oz milk + 2 shots + 4 pumps Monin syrup"
+    },
+    {
+      "name": "Horchata Oat Latte",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 14.5,
+      "milk_oz_exact": 14.64,
+      "espresso_shots": 3,
+      "monin_syrup_pumps": 5,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 9.2
+      },
+      "formula": "14.5 oz milk + 3 shots + 5 pumps Monin syrup"
+    },
+    {
+      "name": "Hot Cocoa",
+      "temp": "hot",
+      "size": "Kid's",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.24,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 8.7
+      },
+      "formula": "7 oz milk + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Hot Cocoa",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 11.0,
+      "milk_oz_exact": 10.98,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 12,
+        "mean_abs_error_kcal": 9.4
+      },
+      "formula": "11 oz milk + 3 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Hot Cocoa",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 14.5,
+      "milk_oz_exact": 14.54,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 18,
+        "mean_abs_error_kcal": 13.7
+      },
+      "formula": "14.5 oz milk + 4 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Hot Cocoa",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 15.5,
+      "milk_oz_exact": 15.44,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 5,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 24,
+        "mean_abs_error_kcal": 19.7
+      },
+      "formula": "15.5 oz milk + 5 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Iced American Flat White",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.46,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 5.1
+      },
+      "formula": "5.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Iced American Flat White",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.5,
+      "milk_oz_exact": 7.66,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 1.6
+      },
+      "formula": "7.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Iced American Flat White",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 11.5,
+      "milk_oz_exact": 11.25,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 4.6
+      },
+      "formula": "11.5 oz milk + 3 shots"
+    },
+    {
+      "name": "Iced Café Au Lait",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 1.5,
+      "milk_oz_exact": 1.52,
+      "other_component": "drip coffee",
+      "other_component_nutrition": {
+        "calories": 2.0,
+        "fat_calories": 1.1,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 3.1,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.3
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 2,
+        "mean_abs_error_kcal": 0.9
+      },
+      "formula": "1.5 oz milk + drip coffee"
+    },
+    {
+      "name": "Iced Café Au Lait",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 2.0,
+      "milk_oz_exact": 2.08,
+      "other_component": "drip coffee",
+      "other_component_nutrition": {
+        "calories": 2.6,
+        "fat_calories": 0.1,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 3.8,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.1
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 1.4
+      },
+      "formula": "2 oz milk + drip coffee"
+    },
+    {
+      "name": "Iced Café Au Lait",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 3.5,
+      "milk_oz_exact": 3.73,
+      "other_component": "drip coffee",
+      "other_component_nutrition": {
+        "calories": 2.8,
+        "fat_calories": 1.3,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 5.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.2
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 3.2
+      },
+      "formula": "3.5 oz milk + drip coffee"
+    },
+    {
+      "name": "Iced Cappuccino",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.46,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 5.1
+      },
+      "formula": "5.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Iced Cappuccino",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.5,
+      "milk_oz_exact": 7.66,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 1.6
+      },
+      "formula": "7.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Iced Cappuccino",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 11.5,
+      "milk_oz_exact": 11.25,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 4.6
+      },
+      "formula": "11.5 oz milk + 3 shots"
+    },
+    {
+      "name": "Iced Caramel Latte",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.37,
+      "espresso_shots": 2,
+      "caramel_sauce_pumps": 1,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 26,
+        "mean_abs_error_kcal": 23.4
+      },
+      "formula": "5.5 oz milk + 2 shots + 1 pump caramel sauce"
+    },
+    {
+      "name": "Iced Caramel Latte",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.21,
+      "espresso_shots": 2,
+      "caramel_sauce_pumps": 1.5,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 7.3
+      },
+      "formula": "7 oz milk + 2 shots + 1.5 pumps caramel sauce",
+      "flags": [
+        "whole pumps fit poorly; half pumps used"
+      ]
+    },
+    {
+      "name": "Iced Caramel Latte",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.53,
+      "espresso_shots": 3,
+      "caramel_sauce_pumps": 2.5,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 4.2
+      },
+      "formula": "10.5 oz milk + 3 shots + 2.5 pumps caramel sauce",
+      "flags": [
+        "whole pumps fit poorly; half pumps used"
+      ]
+    },
+    {
+      "name": "Iced Caramel Macchiato",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.42,
+      "espresso_shots": 2,
+      "caramel_sauce_pumps": 1,
+      "monin_syrup_pumps": 1,
+      "calorie_check": {
+        "label_rows_checked": 5,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.7
+      },
+      "formula": "5.5 oz milk + 2 shots + 1 pump Monin syrup + 1 pump caramel sauce",
+      "label_anomalies": [
+        "oat version doesn't fit the shared recipe (likely a label error); excluded"
+      ]
+    },
+    {
+      "name": "Iced Caramel Macchiato",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.21,
+      "espresso_shots": 2,
+      "caramel_sauce_pumps": 2,
+      "monin_syrup_pumps": 1,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.7
+      },
+      "formula": "7 oz milk + 2 shots + 1 pump Monin syrup + 2 pumps caramel sauce"
+    },
+    {
+      "name": "Iced Caramel Macchiato",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.69,
+      "espresso_shots": 3,
+      "caramel_sauce_pumps": 3,
+      "monin_syrup_pumps": 1,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 17,
+        "mean_abs_error_kcal": 14.9
+      },
+      "formula": "10.5 oz milk + 3 shots + 1 pump Monin syrup + 3 pumps caramel sauce"
+    },
+    {
+      "name": "Iced Chai Latte",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.71,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 38.5,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.6,
+        "sodium_mg": 0.0,
+        "carbs_g": 9.7,
+        "fiber_g": 0.1,
+        "sugar_g": 8.8,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.9
+      },
+      "formula": "5.5 oz milk + chai concentrate"
+    },
+    {
+      "name": "Iced Chai Latte",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.5,
+      "milk_oz_exact": 7.63,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 54.9,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.8,
+        "sodium_mg": 0.0,
+        "carbs_g": 13.1,
+        "fiber_g": 0.0,
+        "sugar_g": 12.0,
+        "protein_g": 0.2
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 2.0
+      },
+      "formula": "7.5 oz milk + chai concentrate"
+    },
+    {
+      "name": "Iced Chai Latte",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 11.5,
+      "milk_oz_exact": 11.26,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 67.4,
+        "fat_calories": 0.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 1.3,
+        "carbs_g": 16.5,
+        "fiber_g": 0.0,
+        "sugar_g": 15.1,
+        "protein_g": 0.5
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 4.1
+      },
+      "formula": "11.5 oz milk + chai concentrate"
+    },
+    {
+      "name": "Iced Espresso",
+      "temp": "iced",
+      "size": "Single",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 1,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 2,
+        "mean_abs_error_kcal": 1.8
+      },
+      "formula": "1 shot"
+    },
+    {
+      "name": "Iced Espresso",
+      "temp": "iced",
+      "size": "Double",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 1,
+        "mean_abs_error_kcal": 1.4
+      },
+      "formula": "2 shots"
+    },
+    {
+      "name": "Iced Espresso",
+      "temp": "iced",
+      "size": "Triple",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.4
+      },
+      "formula": "3 shots"
+    },
+    {
+      "name": "Iced Espresso Chai Latte",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.63,
+      "espresso_shots": 2,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 33.1,
+        "fat_calories": 0.0,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.7,
+        "sodium_mg": 2.3,
+        "carbs_g": 8.5,
+        "fiber_g": 0.1,
+        "sugar_g": 8.9,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 2.1
+      },
+      "formula": "5.5 oz milk + 2 shots + chai concentrate"
+    },
+    {
+      "name": "Iced Espresso Chai Latte",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 8.0,
+      "milk_oz_exact": 7.77,
+      "espresso_shots": 2,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 41.5,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.7,
+        "sodium_mg": 0.0,
+        "carbs_g": 11.3,
+        "fiber_g": 0.0,
+        "sugar_g": 11.8,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.5
+      },
+      "formula": "8 oz milk + 2 shots + chai concentrate"
+    },
+    {
+      "name": "Iced Espresso Chai Latte",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 11.5,
+      "milk_oz_exact": 11.36,
+      "espresso_shots": 3,
+      "other_component": "chai concentrate",
+      "other_component_nutrition": {
+        "calories": 49.7,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 13.5,
+        "fiber_g": 0.0,
+        "sugar_g": 15.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 2.9
+      },
+      "formula": "11.5 oz milk + 3 shots + chai concentrate"
+    },
+    {
+      "name": "Iced Havana Cappuccino",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.31,
+      "espresso_shots": 2,
+      "other_component": "Havana flavoring (contains dairy)",
+      "other_component_nutrition": {
+        "calories": 87.6,
+        "fat_calories": 22.0,
+        "fat_g": 2.6,
+        "saturated_fat_g": 1.5,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 8.6,
+        "sodium_mg": 32.2,
+        "carbs_g": 15.2,
+        "fiber_g": 0.1,
+        "sugar_g": 16.9,
+        "protein_g": 2.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 2.8
+      },
+      "formula": "5.5 oz milk + 2 shots + Havana flavoring (contains dairy)"
+    },
+    {
+      "name": "Iced Havana Cappuccino",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.06,
+      "espresso_shots": 2,
+      "other_component": "Havana flavoring (contains dairy)",
+      "other_component_nutrition": {
+        "calories": 96.4,
+        "fat_calories": 25.1,
+        "fat_g": 2.7,
+        "saturated_fat_g": 1.4,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 9.8,
+        "sodium_mg": 32.7,
+        "carbs_g": 16.8,
+        "fiber_g": 0.0,
+        "sugar_g": 16.7,
+        "protein_g": 2.5
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 2.1
+      },
+      "formula": "7 oz milk + 2 shots + Havana flavoring (contains dairy)"
+    },
+    {
+      "name": "Iced Havana Cappuccino",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.59,
+      "espresso_shots": 3,
+      "other_component": "Havana flavoring (contains dairy)",
+      "other_component_nutrition": {
+        "calories": 143.8,
+        "fat_calories": 35.9,
+        "fat_g": 4.0,
+        "saturated_fat_g": 2.2,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 14.8,
+        "sodium_mg": 46.6,
+        "carbs_g": 25.0,
+        "fiber_g": 0.0,
+        "sugar_g": 25.3,
+        "protein_g": 3.7
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.0
+      },
+      "formula": "10.5 oz milk + 3 shots + Havana flavoring (contains dairy)"
+    },
+    {
+      "name": "Iced Hazelnut Mocha",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.0,
+      "milk_oz_exact": 5.14,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 1,
+      "monin_syrup_pumps": 1,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 5.3
+      },
+      "formula": "5 oz milk + 2 shots + 1 pump Monin syrup + 1 pump chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Iced Hazelnut Mocha",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.21,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.7
+      },
+      "formula": "7 oz milk + 2 shots + 2 pumps Monin syrup + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Iced Hazelnut Mocha",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.48,
+      "espresso_shots": 3,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 15,
+        "mean_abs_error_kcal": 11.7
+      },
+      "formula": "10.5 oz milk + 3 shots + 4 pumps Monin syrup + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Iced Holiday Spice Latte (no crunchies)",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.4,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 3.3
+      },
+      "formula": "5.5 oz milk + 2 shots + 2 pumps Monin syrup"
+    },
+    {
+      "name": "Iced Holiday Spice Latte (no crunchies)",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.05,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 7.3
+      },
+      "formula": "7 oz milk + 2 shots + 3 pumps Monin syrup"
+    },
+    {
+      "name": "Iced Holiday Spice Latte (no crunchies)",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 11.0,
+      "milk_oz_exact": 10.78,
+      "espresso_shots": 3,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 5.3
+      },
+      "formula": "11 oz milk + 3 shots + 4 pumps Monin syrup"
+    },
+    {
+      "name": "Iced Horchata Oat Latte",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.4,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 3.3
+      },
+      "formula": "5.5 oz milk + 2 shots + 2 pumps Monin syrup"
+    },
+    {
+      "name": "Iced Horchata Oat Latte",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.05,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 7.3
+      },
+      "formula": "7 oz milk + 2 shots + 3 pumps Monin syrup"
+    },
+    {
+      "name": "Iced Horchata Oat Latte",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 11.0,
+      "milk_oz_exact": 10.78,
+      "espresso_shots": 3,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 5.3
+      },
+      "formula": "11 oz milk + 3 shots + 4 pumps Monin syrup"
+    },
+    {
+      "name": "Iced Latte",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.46,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 5.1
+      },
+      "formula": "5.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Iced Latte",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.5,
+      "milk_oz_exact": 7.66,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 1.6
+      },
+      "formula": "7.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Iced Latte",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 11.5,
+      "milk_oz_exact": 11.25,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 4.6
+      },
+      "formula": "11.5 oz milk + 3 shots"
+    },
+    {
+      "name": "Iced Latte Macchiato",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.46,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 5.1
+      },
+      "formula": "5.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Iced Latte Macchiato",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.5,
+      "milk_oz_exact": 7.66,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 1.6
+      },
+      "formula": "7.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Iced Latte Macchiato",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 11.5,
+      "milk_oz_exact": 11.25,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 4.6
+      },
+      "formula": "11.5 oz milk + 3 shots"
+    },
+    {
+      "name": "Iced Matcha Latte",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.48,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 41.7,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.1,
+        "sodium_mg": 0.0,
+        "carbs_g": 10.7,
+        "fiber_g": 0.1,
+        "sugar_g": 10.2,
+        "protein_g": 0.3
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 1.7
+      },
+      "formula": "5.5 oz milk + sweetened matcha"
+    },
+    {
+      "name": "Iced Matcha Latte",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.14,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 61.8,
+        "fat_calories": 0.4,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 15.9,
+        "fiber_g": 0.9,
+        "sugar_g": 15.5,
+        "protein_g": 0.5
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 2.4
+      },
+      "formula": "7 oz milk + sweetened matcha"
+    },
+    {
+      "name": "Iced Matcha Latte",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.6,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 86.7,
+        "fat_calories": 0.0,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.7,
+        "carbs_g": 21.2,
+        "fiber_g": 1.0,
+        "sugar_g": 20.4,
+        "protein_g": 0.6
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 2.1
+      },
+      "formula": "10.5 oz milk + sweetened matcha"
+    },
+    {
+      "name": "Iced Matcha Latte w/ Protein",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.47,
+      "whey_protein_scoops": 1,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 45.1,
+        "fat_calories": 1.9,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.4,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 10.6,
+        "fiber_g": 0.1,
+        "sugar_g": 9.9,
+        "protein_g": 0.1
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.5
+      },
+      "formula": "5.5 oz milk + 1 scoop whey protein + sweetened matcha"
+    },
+    {
+      "name": "Iced Matcha Latte w/ Protein",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.22,
+      "whey_protein_scoops": 1,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 70.6,
+        "fat_calories": 2.4,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.3,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 15.6,
+        "fiber_g": 0.9,
+        "sugar_g": 15.1,
+        "protein_g": 0.5
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.1
+      },
+      "formula": "7 oz milk + 1 scoop whey protein + sweetened matcha"
+    },
+    {
+      "name": "Iced Matcha Latte w/ Protein",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.38,
+      "whey_protein_scoops": 1,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 93.0,
+        "fat_calories": 4.8,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.5,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 4.8,
+        "carbs_g": 21.5,
+        "fiber_g": 1.0,
+        "sugar_g": 20.5,
+        "protein_g": 0.7
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.6
+      },
+      "formula": "10.5 oz milk + 1 scoop whey protein + sweetened matcha"
+    },
+    {
+      "name": "Iced Mocha",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.0,
+      "milk_oz_exact": 5.17,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 1,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 19,
+        "mean_abs_error_kcal": 11.4
+      },
+      "formula": "5 oz milk + 2 shots + 1 pump chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Iced Mocha",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.19,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 16,
+        "mean_abs_error_kcal": 12.7
+      },
+      "formula": "7 oz milk + 2 shots + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Iced Mocha",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.49,
+      "espresso_shots": 3,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 17,
+        "mean_abs_error_kcal": 14.9
+      },
+      "formula": "10.5 oz milk + 3 shots + 3 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Iced Peppermint Mocha (no crunchies)",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.0,
+      "milk_oz_exact": 5.15,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 1,
+      "monin_syrup_pumps": 1,
+      "no_whip_on_label_for": [
+        "almond",
+        "oat"
+      ],
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 8.6
+      },
+      "formula": "5 oz milk + 2 shots + 1 pump Monin syrup + 1 pump chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Iced Peppermint Mocha (no crunchies)",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.01,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 2,
+      "no_whip_on_label_for": [
+        "almond",
+        "oat"
+      ],
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 3.1
+      },
+      "formula": "7 oz milk + 2 shots + 2 pumps Monin syrup + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Iced Peppermint Mocha (no crunchies)",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.42,
+      "espresso_shots": 3,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 4,
+      "no_whip_on_label_for": [
+        "almond",
+        "oat"
+      ],
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 16,
+        "mean_abs_error_kcal": 13.4
+      },
+      "formula": "10.5 oz milk + 3 shots + 4 pumps Monin syrup + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Iced Peppermint Mocha w/ Peppermint Crunchies",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.0,
+      "milk_oz_exact": 5.19,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "peppermint_crunchies": 1,
+      "chocolate_sauce_pumps": 1,
+      "monin_syrup_pumps": 1,
+      "no_whip_on_label_for": [
+        "almond",
+        "oat"
+      ],
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 5.3
+      },
+      "formula": "5 oz milk + 2 shots + 1 pump Monin syrup + 1 pump chocolate sauce + peppermint crunchies topping + whipped cream"
+    },
+    {
+      "name": "Iced Peppermint Mocha w/ Peppermint Crunchies",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 6.95,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "peppermint_crunchies": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 2,
+      "no_whip_on_label_for": [
+        "almond",
+        "oat"
+      ],
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.9
+      },
+      "formula": "7 oz milk + 2 shots + 2 pumps Monin syrup + 2 pumps chocolate sauce + peppermint crunchies topping + whipped cream"
+    },
+    {
+      "name": "Iced Peppermint Mocha w/ Peppermint Crunchies",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.35,
+      "espresso_shots": 3,
+      "whipped_cream": 1,
+      "peppermint_crunchies": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 4,
+      "no_whip_on_label_for": [
+        "almond",
+        "oat"
+      ],
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 11,
+        "mean_abs_error_kcal": 8.4
+      },
+      "formula": "10.5 oz milk + 3 shots + 4 pumps Monin syrup + 2 pumps chocolate sauce + peppermint crunchies topping + whipped cream"
+    },
+    {
+      "name": "Iced Skinny Vanilla Latte",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.52,
+      "espresso_shots": 2,
+      "monin_sf_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 8.4
+      },
+      "formula": "5.5 oz milk + 2 shots + 2 pumps Monin sugar-free syrup"
+    },
+    {
+      "name": "Iced Skinny Vanilla Latte",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 6.91,
+      "espresso_shots": 2,
+      "monin_sf_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 9,
+        "mean_abs_error_kcal": 4.3
+      },
+      "formula": "7 oz milk + 2 shots + 3 pumps Monin sugar-free syrup"
+    },
+    {
+      "name": "Iced Skinny Vanilla Latte",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.63,
+      "espresso_shots": 3,
+      "monin_sf_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 5.1
+      },
+      "formula": "10.5 oz milk + 3 shots + 4 pumps Monin sugar-free syrup"
+    },
+    {
+      "name": "Iced Sugar-Free Vanilla Latte",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.52,
+      "espresso_shots": 2,
+      "monin_sf_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 8.4
+      },
+      "formula": "5.5 oz milk + 2 shots + 2 pumps Monin sugar-free syrup"
+    },
+    {
+      "name": "Iced Sugar-Free Vanilla Latte",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 6.91,
+      "espresso_shots": 2,
+      "monin_sf_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 9,
+        "mean_abs_error_kcal": 4.3
+      },
+      "formula": "7 oz milk + 2 shots + 3 pumps Monin sugar-free syrup"
+    },
+    {
+      "name": "Iced Sugar-Free Vanilla Latte",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.63,
+      "espresso_shots": 3,
+      "monin_sf_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 5.1
+      },
+      "formula": "10.5 oz milk + 3 shots + 4 pumps Monin sugar-free syrup"
+    },
+    {
+      "name": "Iced Tea",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 0.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Iced Tea",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 0.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 0.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Iced Tea",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 5.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 1.0,
+        "fiber_g": 0.0,
+        "sugar_g": 0.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Iced Tea Lemonade",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 60.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 5.0,
+        "carbs_g": 15.0,
+        "fiber_g": 0.0,
+        "sugar_g": 12.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Iced Tea Lemonade",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 70.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 5.0,
+        "carbs_g": 18.0,
+        "fiber_g": 0.0,
+        "sugar_g": 15.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Iced Tea Lemonade",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 90.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.0,
+        "carbs_g": 22.0,
+        "fiber_g": 0.0,
+        "sugar_g": 18.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Iced Vanilla Latte",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.4,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 3.3
+      },
+      "formula": "5.5 oz milk + 2 shots + 2 pumps Monin syrup"
+    },
+    {
+      "name": "Iced Vanilla Latte",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.05,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 7.3
+      },
+      "formula": "7 oz milk + 2 shots + 3 pumps Monin syrup"
+    },
+    {
+      "name": "Iced Vanilla Latte",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 11.0,
+      "milk_oz_exact": 10.78,
+      "espresso_shots": 3,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 5.3
+      },
+      "formula": "11 oz milk + 3 shots + 4 pumps Monin syrup"
+    },
+    {
+      "name": "Iced Vanilla Latte w/ Protein",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.26,
+      "espresso_shots": 2,
+      "whey_protein_scoops": 1,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 4.9
+      },
+      "formula": "5.5 oz milk + 2 shots + 2 pumps Monin syrup + 1 scoop whey protein"
+    },
+    {
+      "name": "Iced Vanilla Latte w/ Protein",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 6.88,
+      "espresso_shots": 2,
+      "whey_protein_scoops": 1,
+      "monin_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 14,
+        "mean_abs_error_kcal": 8.9
+      },
+      "formula": "7 oz milk + 2 shots + 3 pumps Monin syrup + 1 scoop whey protein"
+    },
+    {
+      "name": "Iced Vanilla Latte w/ Protein",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.4,
+      "espresso_shots": 3,
+      "whey_protein_scoops": 1,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 5.1
+      },
+      "formula": "10.5 oz milk + 3 shots + 4 pumps Monin syrup + 1 scoop whey protein"
+    },
+    {
+      "name": "Iced White Chocolate Mocha",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.66,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "white_chocolate_sauce_pumps": 0.5,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 6.6
+      },
+      "formula": "5.5 oz milk + 2 shots + 0.5 pumps white chocolate sauce + whipped cream",
+      "flags": [
+        "whole pumps fit poorly; half pumps used"
+      ]
+    },
+    {
+      "name": "Iced White Chocolate Mocha",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 7.0,
+      "milk_oz_exact": 7.15,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "white_chocolate_sauce_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 16,
+        "mean_abs_error_kcal": 12.7
+      },
+      "formula": "7 oz milk + 2 shots + 2 pumps white chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Iced White Chocolate Mocha",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.6,
+      "espresso_shots": 3,
+      "whipped_cream": 1,
+      "white_chocolate_sauce_pumps": 2.5,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 6.7
+      },
+      "formula": "10.5 oz milk + 3 shots + 2.5 pumps white chocolate sauce + whipped cream",
+      "flags": [
+        "whole pumps fit poorly; half pumps used"
+      ]
+    },
+    {
+      "name": "Latte",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.52,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.0
+      },
+      "formula": "10.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Latte",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.44,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 2.5
+      },
+      "formula": "12.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Latte",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 14.5,
+      "milk_oz_exact": 14.71,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 1.8
+      },
+      "formula": "14.5 oz milk + 3 shots"
+    },
+    {
+      "name": "Latte Macchiato",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.52,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.0
+      },
+      "formula": "10.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Latte Macchiato",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.44,
+      "espresso_shots": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 2.5
+      },
+      "formula": "12.5 oz milk + 2 shots"
+    },
+    {
+      "name": "Latte Macchiato",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 14.5,
+      "milk_oz_exact": 14.71,
+      "espresso_shots": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 1.8
+      },
+      "formula": "14.5 oz milk + 3 shots"
+    },
+    {
+      "name": "Lemonade",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 120.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.0,
+        "carbs_g": 29.0,
+        "fiber_g": 0.0,
+        "sugar_g": 25.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Lemonade",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 150.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 15.0,
+        "carbs_g": 37.0,
+        "fiber_g": 0.0,
+        "sugar_g": 31.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Lemonade",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 200.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 20.0,
+        "carbs_g": 51.0,
+        "fiber_g": 0.0,
+        "sugar_g": 43.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Matcha Frappe",
+      "temp": "frappe",
+      "size": "S",
+      "milk_oz": 3.0,
+      "milk_oz_exact": 3.17,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 99.0,
+        "fat_calories": 1.5,
+        "fat_g": 0.1,
+        "saturated_fat_g": 0.2,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 9.5,
+        "carbs_g": 25.0,
+        "fiber_g": 0.9,
+        "sugar_g": 23.9,
+        "protein_g": 0.3
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 17,
+        "mean_abs_error_kcal": 6.1
+      },
+      "formula": "3 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Matcha Frappe",
+      "temp": "frappe",
+      "size": "M",
+      "milk_oz": 4.5,
+      "milk_oz_exact": 4.53,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 138.3,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.2,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 4.3,
+        "carbs_g": 36.9,
+        "fiber_g": 0.9,
+        "sugar_g": 35.8,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 5.8
+      },
+      "formula": "4.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Matcha Frappe",
+      "temp": "frappe",
+      "size": "L",
+      "milk_oz": 6.5,
+      "milk_oz_exact": 6.49,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 190.9,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 6.6,
+        "carbs_g": 49.9,
+        "fiber_g": 1.0,
+        "sugar_g": 47.8,
+        "protein_g": 0.4
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 11,
+        "mean_abs_error_kcal": 7.6
+      },
+      "formula": "6.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Matcha Latte",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 8.0,
+      "milk_oz_exact": 8.23,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 58.1,
+        "fat_calories": 1.0,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.1,
+        "sodium_mg": 0.5,
+        "carbs_g": 13.0,
+        "fiber_g": 1.0,
+        "sugar_g": 12.0,
+        "protein_g": 0.6
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 3.9
+      },
+      "formula": "8 oz milk + sweetened matcha"
+    },
+    {
+      "name": "Matcha Latte",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.59,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 78.5,
+        "fat_calories": 0.0,
+        "fat_g": 0.2,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.0,
+        "carbs_g": 19.2,
+        "fiber_g": 1.0,
+        "sugar_g": 18.3,
+        "protein_g": 0.8
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.0
+      },
+      "formula": "10.5 oz milk + sweetened matcha"
+    },
+    {
+      "name": "Matcha Latte",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.61,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 103.5,
+        "fat_calories": 1.4,
+        "fat_g": 0.3,
+        "saturated_fat_g": 0.1,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 0.4,
+        "carbs_g": 25.6,
+        "fiber_g": 0.9,
+        "sugar_g": 24.2,
+        "protein_g": 1.1
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 2.1
+      },
+      "formula": "12.5 oz milk + sweetened matcha"
+    },
+    {
+      "name": "Matcha Latte w/ Protein",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 8.0,
+      "milk_oz_exact": 8.23,
+      "whey_protein_scoops": 0.5,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 53.1,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.1,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.9,
+        "sodium_mg": 0.4,
+        "carbs_g": 13.5,
+        "fiber_g": 1.0,
+        "sugar_g": 11.9,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 3.4
+      },
+      "formula": "8 oz milk + 0.5 scoops whey protein + sweetened matcha",
+      "flags": [
+        "only a 2% version on the label; milk oz taken from the non-protein version"
+      ]
+    },
+    {
+      "name": "Matcha Latte w/ Protein",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.59,
+      "whey_protein_scoops": 0.5,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 88.1,
+        "fat_calories": 2.3,
+        "fat_g": 0.5,
+        "saturated_fat_g": 0.3,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.5,
+        "sodium_mg": 4.0,
+        "carbs_g": 19.1,
+        "fiber_g": 1.0,
+        "sugar_g": 17.9,
+        "protein_g": 2.1
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 1,
+        "mean_abs_error_kcal": 1.3
+      },
+      "formula": "10.5 oz milk + 0.5 scoops whey protein + sweetened matcha",
+      "flags": [
+        "only a 2% version on the label; milk oz taken from the non-protein version"
+      ]
+    },
+    {
+      "name": "Matcha Latte w/ Protein",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.61,
+      "whey_protein_scoops": 0.5,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 118.2,
+        "fat_calories": 1.8,
+        "fat_g": 0.3,
+        "saturated_fat_g": 0.1,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.8,
+        "sodium_mg": 12.7,
+        "carbs_g": 26.1,
+        "fiber_g": 1.0,
+        "sugar_g": 24.2,
+        "protein_g": 3.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 2,
+        "mean_abs_error_kcal": 1.7
+      },
+      "formula": "12.5 oz milk + 0.5 scoops whey protein + sweetened matcha",
+      "flags": [
+        "only a 2% version on the label; milk oz taken from the non-protein version"
+      ]
+    },
+    {
+      "name": "Mocha",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 9.5,
+      "milk_oz_exact": 9.31,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 2.3
+      },
+      "formula": "9.5 oz milk + 2 shots + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Mocha",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.4,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 7.0
+      },
+      "formula": "12.5 oz milk + 2 shots + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Mocha",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 14.0,
+      "milk_oz_exact": 13.76,
+      "espresso_shots": 3,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.5
+      },
+      "formula": "14 oz milk + 3 shots + 3 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Mocha Frappe",
+      "temp": "frappe",
+      "size": "S",
+      "milk_oz": 3.0,
+      "milk_oz_exact": 2.98,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 221.6,
+        "fat_calories": 17.7,
+        "fat_g": 2.2,
+        "saturated_fat_g": 1.2,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 57.3,
+        "carbs_g": 54.0,
+        "fiber_g": 2.9,
+        "sugar_g": 44.6,
+        "protein_g": 2.2
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 14,
+        "mean_abs_error_kcal": 6.1
+      },
+      "formula": "3 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Mocha Frappe",
+      "temp": "frappe",
+      "size": "M",
+      "milk_oz": 4.5,
+      "milk_oz_exact": 4.28,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 261.8,
+        "fat_calories": 16.1,
+        "fat_g": 2.0,
+        "saturated_fat_g": 1.3,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 52.3,
+        "carbs_g": 65.6,
+        "fiber_g": 2.9,
+        "sugar_g": 56.1,
+        "protein_g": 1.9
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 5.8
+      },
+      "formula": "4.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Mocha Frappe",
+      "temp": "frappe",
+      "size": "L",
+      "milk_oz": 6.0,
+      "milk_oz_exact": 6.24,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 359.3,
+        "fat_calories": 23.6,
+        "fat_g": 2.8,
+        "saturated_fat_g": 1.9,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 72.0,
+        "carbs_g": 89.7,
+        "fiber_g": 4.1,
+        "sugar_g": 76.4,
+        "protein_g": 2.9
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 22,
+        "mean_abs_error_kcal": 6.2
+      },
+      "formula": "6 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Peppermint Bark Matcha",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 6.5,
+      "milk_oz_exact": 6.3,
+      "other_component": "sweetened matcha",
+      "other_component_nutrition": {
+        "calories": 173.4,
+        "fat_calories": 49.9,
+        "fat_g": 5.6,
+        "saturated_fat_g": 3.8,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 10.8,
+        "sodium_mg": 67.7,
+        "carbs_g": 28.0,
+        "fiber_g": 0.0,
+        "sugar_g": 26.0,
+        "protein_g": 2.6
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 3.3
+      },
+      "formula": "6.5 oz milk + sweetened matcha"
+    },
+    {
+      "name": "Peppermint Mocha (no crunchies)",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 8.5,
+      "milk_oz_exact": 8.56,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 2.7
+      },
+      "formula": "8.5 oz milk + 2 shots + 2 pumps Monin syrup + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Peppermint Mocha (no crunchies)",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 11.5,
+      "milk_oz_exact": 11.38,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 3,
+      "no_whip_on_label_for": [
+        "almond"
+      ],
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 4.2
+      },
+      "formula": "11.5 oz milk + 2 shots + 3 pumps Monin syrup + 2 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Peppermint Mocha (no crunchies)",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 12.0,
+      "milk_oz_exact": 12.09,
+      "espresso_shots": 3,
+      "whipped_cream": 1,
+      "chocolate_sauce_pumps": 3,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.7
+      },
+      "formula": "12 oz milk + 3 shots + 4 pumps Monin syrup + 3 pumps chocolate sauce + whipped cream"
+    },
+    {
+      "name": "Peppermint Mocha w/ Peppermint Crunchies",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 8.5,
+      "milk_oz_exact": 8.62,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "peppermint_crunchies": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 3.2
+      },
+      "formula": "8.5 oz milk + 2 shots + 2 pumps Monin syrup + 2 pumps chocolate sauce + peppermint crunchies topping + whipped cream"
+    },
+    {
+      "name": "Peppermint Mocha w/ Peppermint Crunchies",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 11.5,
+      "milk_oz_exact": 11.42,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "peppermint_crunchies": 1,
+      "chocolate_sauce_pumps": 2,
+      "monin_syrup_pumps": 3,
+      "no_whip_on_label_for": [
+        "almond"
+      ],
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 4.3
+      },
+      "formula": "11.5 oz milk + 2 shots + 3 pumps Monin syrup + 2 pumps chocolate sauce + peppermint crunchies topping + whipped cream"
+    },
+    {
+      "name": "Peppermint Mocha w/ Peppermint Crunchies",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.28,
+      "espresso_shots": 3,
+      "whipped_cream": 1,
+      "peppermint_crunchies": 1,
+      "chocolate_sauce_pumps": 3,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 10,
+        "mean_abs_error_kcal": 6.3
+      },
+      "formula": "12.5 oz milk + 3 shots + 4 pumps Monin syrup + 3 pumps chocolate sauce + peppermint crunchies topping + whipped cream"
+    },
+    {
+      "name": "Pineapple Juice",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 130.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.0,
+        "carbs_g": 31.0,
+        "fiber_g": 0.0,
+        "sugar_g": 26.0,
+        "protein_g": 1.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Pineapple Juice",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 160.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.0,
+        "carbs_g": 38.0,
+        "fiber_g": 0.0,
+        "sugar_g": 33.0,
+        "protein_g": 1.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Pineapple Juice",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 220.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 15.0,
+        "carbs_g": 54.0,
+        "fiber_g": 0.0,
+        "sugar_g": 46.0,
+        "protein_g": 2.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Sparkling Black Cherry Energy",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 130.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 190.0,
+        "carbs_g": 33.0,
+        "fiber_g": 0.0,
+        "sugar_g": 32.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Sparkling Dirty Black Cherry Energy",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": null,
+      "milk_oz_exact": null,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 150.0,
+        "fat_calories": 15.0,
+        "fat_g": 2.0,
+        "saturated_fat_g": 1.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 5.0,
+        "sodium_mg": 200.0,
+        "carbs_g": 34.0,
+        "fiber_g": 0.0,
+        "sugar_g": 32.0,
+        "protein_g": 1.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "half & half (amount not separable) + beverage base",
+      "flags": [
+        "only a half & half version on the label; milk amount can't be separated from the base"
+      ]
+    },
+    {
+      "name": "Sparkling Lemonade",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 130.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 65.0,
+        "carbs_g": 33.0,
+        "fiber_g": 0.0,
+        "sugar_g": 29.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Sparkling Passion Fruit Black Tea",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 130.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 110.0,
+        "carbs_g": 33.0,
+        "fiber_g": 0.0,
+        "sugar_g": 32.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Steamed Milk",
+      "temp": "hot",
+      "size": "Kid's",
+      "milk_oz": 8.5,
+      "milk_oz_exact": 8.37,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 4.0
+      },
+      "formula": "8.5 oz milk"
+    },
+    {
+      "name": "Steamed Milk",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 11.5,
+      "milk_oz_exact": 11.44,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 2.4
+      },
+      "formula": "11.5 oz milk"
+    },
+    {
+      "name": "Steamed Milk",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 15.5,
+      "milk_oz_exact": 15.58,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 2.1
+      },
+      "formula": "15.5 oz milk"
+    },
+    {
+      "name": "Steamed Milk",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 19.0,
+      "milk_oz_exact": 18.76,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 5,
+        "mean_abs_error_kcal": 2.6
+      },
+      "formula": "19 oz milk"
+    },
+    {
+      "name": "Strawberry Lemon Black Tea",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 130.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 30.0,
+        "carbs_g": 33.0,
+        "fiber_g": 1.0,
+        "sugar_g": 30.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Strawberry Lemon Black Tea",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 150.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 35.0,
+        "carbs_g": 37.0,
+        "fiber_g": 1.0,
+        "sugar_g": 33.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Strawberry Lemon Black Tea",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": 0.0,
+      "milk_oz_exact": 0.0,
+      "other_component": "beverage base",
+      "other_component_nutrition": {
+        "calories": 190.0,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 35.0,
+        "carbs_g": 48.0,
+        "fiber_g": 1.0,
+        "sugar_g": 43.0,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "beverage base"
+    },
+    {
+      "name": "Sugar-Free Vanilla Latte",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.44,
+      "espresso_shots": 2,
+      "monin_sf_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 2.3
+      },
+      "formula": "10.5 oz milk + 2 shots + 3 pumps Monin sugar-free syrup"
+    },
+    {
+      "name": "Sugar-Free Vanilla Latte",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.47,
+      "espresso_shots": 2,
+      "monin_sf_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 4.6
+      },
+      "formula": "12.5 oz milk + 2 shots + 4 pumps Monin sugar-free syrup"
+    },
+    {
+      "name": "Sugar-Free Vanilla Latte",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 15.0,
+      "milk_oz_exact": 14.75,
+      "espresso_shots": 3,
+      "monin_sf_syrup_pumps": 5,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.8
+      },
+      "formula": "15 oz milk + 3 shots + 5 pumps Monin sugar-free syrup"
+    },
+    {
+      "name": "The Black Tie",
+      "temp": "iced",
+      "size": "S",
+      "milk_oz": null,
+      "milk_oz_exact": null,
+      "other_component": "Black Tie base (cold brew, half & half, sweetener)",
+      "other_component_nutrition": {
+        "calories": 160.0,
+        "fat_calories": 35.0,
+        "fat_g": 4.0,
+        "saturated_fat_g": 2.5,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 15.0,
+        "sodium_mg": 40.0,
+        "carbs_g": 29.0,
+        "fiber_g": 0.0,
+        "sugar_g": 29.0,
+        "protein_g": 3.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "half & half (amount not separable) + Black Tie base (cold brew, half & half, sweetener)",
+      "flags": [
+        "only a half & half version on the label; milk amount can't be separated from the base"
+      ]
+    },
+    {
+      "name": "The Black Tie",
+      "temp": "iced",
+      "size": "M",
+      "milk_oz": null,
+      "milk_oz_exact": null,
+      "other_component": "Black Tie base (cold brew, half & half, sweetener)",
+      "other_component_nutrition": {
+        "calories": 190.0,
+        "fat_calories": 35.0,
+        "fat_g": 4.0,
+        "saturated_fat_g": 2.5,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 15.0,
+        "sodium_mg": 40.0,
+        "carbs_g": 36.0,
+        "fiber_g": 0.0,
+        "sugar_g": 36.0,
+        "protein_g": 3.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "half & half (amount not separable) + Black Tie base (cold brew, half & half, sweetener)",
+      "flags": [
+        "only a half & half version on the label; milk amount can't be separated from the base"
+      ]
+    },
+    {
+      "name": "The Black Tie",
+      "temp": "iced",
+      "size": "L",
+      "milk_oz": null,
+      "milk_oz_exact": null,
+      "other_component": "Black Tie base (cold brew, half & half, sweetener)",
+      "other_component_nutrition": {
+        "calories": 220.0,
+        "fat_calories": 35.0,
+        "fat_g": 4.0,
+        "saturated_fat_g": 2.5,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 15.0,
+        "sodium_mg": 45.0,
+        "carbs_g": 43.0,
+        "fiber_g": 0.0,
+        "sugar_g": 43.0,
+        "protein_g": 3.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 0,
+        "mean_abs_error_kcal": 0.0
+      },
+      "formula": "half & half (amount not separable) + Black Tie base (cold brew, half & half, sweetener)",
+      "flags": [
+        "only a half & half version on the label; milk amount can't be separated from the base"
+      ]
+    },
+    {
+      "name": "Vanilla Coffee-Free Frappe",
+      "temp": "frappe",
+      "size": "S",
+      "milk_oz": 5.5,
+      "milk_oz_exact": 5.32,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 177.3,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.1,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.3,
+        "sodium_mg": 8.0,
+        "carbs_g": 45.6,
+        "fiber_g": 0.1,
+        "sugar_g": 44.5,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 8.0
+      },
+      "formula": "5.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Vanilla Coffee-Free Frappe",
+      "temp": "frappe",
+      "size": "M",
+      "milk_oz": 6.0,
+      "milk_oz_exact": 6.22,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 254.6,
+        "fat_calories": 0.4,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 10.7,
+        "carbs_g": 64.7,
+        "fiber_g": 0.1,
+        "sugar_g": 63.9,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 17,
+        "mean_abs_error_kcal": 7.2
+      },
+      "formula": "6 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Vanilla Coffee-Free Frappe",
+      "temp": "frappe",
+      "size": "L",
+      "milk_oz": 9.5,
+      "milk_oz_exact": 9.48,
+      "whipped_cream": 1,
+      "other_component": "frappe base (blended base + any sauce/flavor)",
+      "other_component_nutrition": {
+        "calories": 325.7,
+        "fat_calories": 0.0,
+        "fat_g": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.1,
+        "cholesterol_mg": 0.0,
+        "sodium_mg": 8.8,
+        "carbs_g": 83.8,
+        "fiber_g": 0.0,
+        "sugar_g": 82.7,
+        "protein_g": 0.0
+      },
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 12,
+        "mean_abs_error_kcal": 7.1
+      },
+      "formula": "9.5 oz milk + whipped cream + frappe base (blended base + any sauce/flavor)"
+    },
+    {
+      "name": "Vanilla Latte",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.61,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 9,
+        "mean_abs_error_kcal": 6.7
+      },
+      "formula": "10.5 oz milk + 2 shots + 3 pumps Monin syrup"
+    },
+    {
+      "name": "Vanilla Latte",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.43,
+      "espresso_shots": 2,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 14,
+        "mean_abs_error_kcal": 8.0
+      },
+      "formula": "12.5 oz milk + 2 shots + 4 pumps Monin syrup"
+    },
+    {
+      "name": "Vanilla Latte",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 14.5,
+      "milk_oz_exact": 14.64,
+      "espresso_shots": 3,
+      "monin_syrup_pumps": 5,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 9.2
+      },
+      "formula": "14.5 oz milk + 3 shots + 5 pumps Monin syrup"
+    },
+    {
+      "name": "Vanilla Latte w/ Protein",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 10.5,
+      "milk_oz_exact": 10.61,
+      "espresso_shots": 2,
+      "whey_protein_scoops": 0.5,
+      "monin_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 3.0
+      },
+      "formula": "10.5 oz milk + 2 shots + 3 pumps Monin syrup + 0.5 scoops whey protein",
+      "flags": [
+        "only a 2% version on the label; milk oz taken from the non-protein version"
+      ]
+    },
+    {
+      "name": "Vanilla Latte w/ Protein",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.43,
+      "espresso_shots": 2,
+      "whey_protein_scoops": 0.5,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 13,
+        "mean_abs_error_kcal": 13.4
+      },
+      "formula": "12.5 oz milk + 2 shots + 4 pumps Monin syrup + 0.5 scoops whey protein",
+      "flags": [
+        "only a 2% version on the label; milk oz taken from the non-protein version"
+      ]
+    },
+    {
+      "name": "Vanilla Latte w/ Protein",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 14.5,
+      "milk_oz_exact": 14.64,
+      "espresso_shots": 3,
+      "whey_protein_scoops": 1,
+      "monin_syrup_pumps": 5,
+      "calorie_check": {
+        "label_rows_checked": 1,
+        "max_abs_error_kcal": 19,
+        "mean_abs_error_kcal": 19.4
+      },
+      "formula": "14.5 oz milk + 3 shots + 5 pumps Monin syrup + 1 scoop whey protein",
+      "flags": [
+        "only a 2% version on the label; milk oz taken from the non-protein version"
+      ]
+    },
+    {
+      "name": "Vanilla Steamer",
+      "temp": "hot",
+      "size": "Kid's",
+      "milk_oz": 8.5,
+      "milk_oz_exact": 8.37,
+      "monin_syrup_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 7,
+        "mean_abs_error_kcal": 4.0
+      },
+      "formula": "8.5 oz milk + 2 pumps Monin syrup"
+    },
+    {
+      "name": "Vanilla Steamer",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 11.5,
+      "milk_oz_exact": 11.46,
+      "monin_syrup_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 11,
+        "mean_abs_error_kcal": 5.9
+      },
+      "formula": "11.5 oz milk + 3 pumps Monin syrup"
+    },
+    {
+      "name": "Vanilla Steamer",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 15.5,
+      "milk_oz_exact": 15.62,
+      "monin_syrup_pumps": 4,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 12,
+        "mean_abs_error_kcal": 5.4
+      },
+      "formula": "15.5 oz milk + 4 pumps Monin syrup"
+    },
+    {
+      "name": "Vanilla Steamer",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 18.5,
+      "milk_oz_exact": 18.62,
+      "monin_syrup_pumps": 5,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 8,
+        "mean_abs_error_kcal": 5.6
+      },
+      "formula": "18.5 oz milk + 5 pumps Monin syrup"
+    },
+    {
+      "name": "White Chocolate Mocha",
+      "temp": "hot",
+      "size": "S",
+      "milk_oz": 9.5,
+      "milk_oz_exact": 9.39,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "white_chocolate_sauce_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 3,
+        "mean_abs_error_kcal": 2.3
+      },
+      "formula": "9.5 oz milk + 2 shots + 2 pumps white chocolate sauce + whipped cream"
+    },
+    {
+      "name": "White Chocolate Mocha",
+      "temp": "hot",
+      "size": "M",
+      "milk_oz": 12.5,
+      "milk_oz_exact": 12.39,
+      "espresso_shots": 2,
+      "whipped_cream": 1,
+      "white_chocolate_sauce_pumps": 2,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 4,
+        "mean_abs_error_kcal": 2.5
+      },
+      "formula": "12.5 oz milk + 2 shots + 2 pumps white chocolate sauce + whipped cream"
+    },
+    {
+      "name": "White Chocolate Mocha",
+      "temp": "hot",
+      "size": "L",
+      "milk_oz": 13.5,
+      "milk_oz_exact": 13.44,
+      "espresso_shots": 3,
+      "whipped_cream": 1,
+      "white_chocolate_sauce_pumps": 3,
+      "calorie_check": {
+        "label_rows_checked": 6,
+        "max_abs_error_kcal": 6,
+        "mean_abs_error_kcal": 3.1
+      },
+      "formula": "13.5 oz milk + 3 shots + 3 pumps white chocolate sauce + whipped cream"
+    }
+  ]
+}
