@@ -8,8 +8,35 @@ def main():
 
     # Login
     if (answer == 'Y'):
-        print("Login feature coming soon!\n")
+        print("Logging in!\n")
+        username = input("Username: ").strip()
+        # Catch empty username
+        if not username:
+            print("Username cannot be empty.\n")
+            return
+        
+        # Open session for database queries
+        with SessionLocal() as session:
+            # verify_username returns True when username is NOT taken
+            if verify_username(session, username):
+                print("Username does not exist.\n")
+                return
 
+            # User has 3 password attempts
+            attempts = 3
+            user = None
+            while (user is None and attempts > 0):
+                password = input("Password: ")
+                user = login(session, username, password)
+                if (user is None):
+                    attempts -= 1
+                    print(f"Password is wrong. {attempts} attempt(s) left.\n")
+            if user is None:
+                print("Too many failed attempts.\n")
+                return
+            
+            print(f"Welcome back, {user.username}!\n")   
+                
     # Create account
     elif (answer == 'N'):
         account_created = False
@@ -71,6 +98,16 @@ def create_account(session, username, password):
     # Add the user to the session and commit changes
     session.add(user)
     session.commit()
-                              
+
+# Returns the User if username and password match, None otherwise
+def login(session, username, password):
+    # Look for user in database
+    user = session.query(User).filter_by(username = username).first()
+
+    # User DNE or incorrect password
+    if (user is None or user.password != password):
+        return None
+    return user      
+                        
 if __name__ == "__main__":
     main()
