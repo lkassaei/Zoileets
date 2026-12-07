@@ -1,4 +1,7 @@
 .DS_Store
 *py*cache*/
 .venv
-*.db
+*.dbvenv/
+__pycache__/
+.pytest_cache/
+*.pyc
