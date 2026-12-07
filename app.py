@@ -86,14 +86,12 @@ def start():
     return user
 
 def main_menu(user):
+    # Loop to ask user what they want from main menu
     while True:
         print("Type a drink name, DIY to make your own, menu to see drinks, fav to see your favorite drinks, or quit")
         choice = input("> ").strip()
 
         # Catch empty input
-        if not choice:
-            print("Please type something. \n")
-            continue
         action = parse_choice(choice)
         if action == "empty":
             print("Please type something.\n")
@@ -102,7 +100,9 @@ def main_menu(user):
             print("Bye! (^_^)/")
             break
         
+        # Open session for database queries
         with SessionLocal() as session:
+            # Do different things based on what the user wants
             if action == "diy":
                 make_diy_drink(session, user) # TBD
             elif action == "menu":
@@ -164,15 +164,19 @@ def show_menu(session):
         print(f"{name}")
 
 # Placeholder functions
+# Make DIY drinks
 def make_diy_drink(session, user):
     print("Yay! Let’s go through some options (^з^)-☆... coming soon")
 
+# Show a user's favorite drinks
 def show_fav_drinks(session, user):
     print("Your favorite drinks!... coming soon")
 
+# Order a drink
 def order_drink(session, user, name):
     print(f"Ordering {name}!... coming soon")
 
+# Find a drink in menu by name
 def find_drink_name(session, typed):
     return 
                  
