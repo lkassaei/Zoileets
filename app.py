@@ -10,14 +10,18 @@ def main():
     if (answer == 'Y'):
         print("Logging in!\n")
         username = input("Username: ").strip()
-
+        # Catch empty username
+        if not username:
+            print("Username cannot be empty.\n")
+            return
+        
         # Open session for database queries
         with SessionLocal() as session:
             # verify_username returns True when username is NOT taken
             if verify_username(session, username):
                 print("Username does not exist.\n")
                 return
-            
+
             # User has 3 password attempts
             attempts = 3
             user = None
