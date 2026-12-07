@@ -1,10 +1,8 @@
 
 import json
 from pathlib import Path
-
-from database import SessionLocal
+from database import Base, SessionLocal
 from models import Ingredient, Drink, IngredientList, OfficialNutrition
-
 
 # JSON nutrient names mapped to the column names in models.py
 NUTRIENT_MAP = {
@@ -465,6 +463,9 @@ def seed_db(session, data_dir=None):
 
 
 if __name__ == "__main__":
+    from database import init_db, SessionLocal
+
+    init_db()
     session = SessionLocal()
 
     try:
