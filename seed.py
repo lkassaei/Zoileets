@@ -83,8 +83,7 @@ EXTRA_MODIFIERS = {
 }
 
 
-# The nutrition file has one name that does not match the recipe file.
-# Use the corresponding recipe without changing the menu drink's name.
+# One nutrition-file row is mislabeled "Flavored Mocha" (actually Hazelnut Mocha (hot, Large, almond)), so save it under the real name.
 RECIPE_NAME_ALIASES = {
     "Flavored Mocha": "Hazelnut Mocha",
 }
@@ -356,7 +355,7 @@ def seed_db(session, data_dir=None):
         recipe = recipe_by_key[recipe_key]
 
         drink = Drink(
-            name=name,
+            name=recipe_name,
             temperature=beverage["temp"],
             size=beverage["size"] or "One size",
             milk=beverage["milk"],
