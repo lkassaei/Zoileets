@@ -162,11 +162,13 @@ def main_menu(user):
             elif action == "fav":
                 show_fav_drinks(session, user)
             else:
-                name = find_drink_name(session, choice) # TBD
-                if name is None:
-                    print(f'"{choice}" isn\'t on the menu.\n')
+                drink = find_drink_name(session, choice)
+
+                if drink is None:
+                    print(f'"{choice}" isn\'t on the menu. Try again or customize your own!\n')
+                    continue
                 else:
-                    order_drink(session, user, name) #TBD
+                    order_drink(session, user, drink)
 
 # Returns true if the username is unique in the database, false otherwise
 def verify_username(session, username):
@@ -392,12 +394,32 @@ def show_fav_drinks(session, user):
     print("Your favorite drinks!... coming soon")
 
 # Order a drink
-def order_drink(session, user, name):
-    print(f"Ordering {name}!... coming soon")
+def order_drink(session, user, drink):
+    # Get all unique sizes for this Peet's drink
+    size_options = (
+        session.query(Drink.size).filter_by(name=drink.name, is_custom=False).distinct().order_by(Drink.size).all())
+
+    # Convert query results into a list of strings
+    sizes = [size[0] for size in size_options]
+
+    print("\nAvailable Sizes:")
+    for size in sizes:
+        print(size)
+
+    # Make sure the user selects an available size
+    while True:
+        size = input("Size: ").strip().upper()
+
+        if size in sizes:
+            break
+
+        print("Please choose one of the available sizes.")
+
+    print(f"Ordering {drink.name} in a {size}! Thank you for coming to Peet's, {user.username}!")
 
 # Find a drink in menu by name
 def find_drink_name(session, typed):
-    return 
+    return session.query(Drink).filter_by(name=typed, is_custom=False).first()
                  
 if __name__ == "__main__":
     main()
