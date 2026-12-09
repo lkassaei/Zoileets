@@ -420,12 +420,27 @@ def order_drink(session, user, drink):
 
         print("Please choose one of the available sizes.")
 
+    # Each size is its own row with its own nutrition, so swap to the chosen size
+    drink = find_drink_size(session, drink, size)
+
+    print_nutrition(session, drink)
     print(f"Ordering {drink.name} in a {size}! Thank you for coming to Peet's, {user.username}!")
 
-# Find a drink in menu by name
-# The custom flag is not set to false because once a drink has been created, users should be able to order it
+# Find a drink in menu by name, user should be able to find any type
 def find_drink_name(session, typed):
     return session.query(Drink).filter_by(name=typed).first()
+
+# Find the version of a drink in the given size
+# Prefers the same temp and milk, then the default milk, then any row of that size
+def find_drink_size(session, drink, size):
+    same_size = session.query(Drink).filter_by(name=drink.name, size=size)
+    return (
+        same_size.filter_by(temperature=drink.temperature, milk=drink.milk).first()
+        or same_size.filter_by(temperature=drink.temperature, is_default_milk=True).first()
+        or same_size.filter_by(is_default_milk=True).first()
+        or same_size.first()
+        or drink
+    )
                  
 if __name__ == "__main__":
     main()
