@@ -409,11 +409,11 @@ def order_drink(session, user, drink):
 
     print("\nAvailable Sizes:")
     for size in sizes:
-        print(size)
+        print(f"    {size}")
 
     # Make sure the user selects an available size
     while True:
-        size = input("Size: ").strip().upper()
+        size = input("Size: ").strip()
 
         if size in sizes:
             break
