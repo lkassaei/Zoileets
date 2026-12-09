@@ -1,5 +1,58 @@
 from database import SessionLocal
-from models import User, Drink
+from models import User, Drink, Ingredient, IngredientList
+
+# Nutrient key -> label to print, unit in print order
+NUTRITION_LABELS = {
+    "calories": ("Calories", ""),
+    "cals_from_fat": ("  from fat", ""),
+    "total_fat": ("Total fat", "g"),
+    "saturated_fat": ("  Saturated fat", "g"),
+    "trans_fat": ("  Trans fat", "g"),
+    "cholesterol": ("Cholesterol", "mg"),
+    "sodium": ("Sodium", "mg"),
+    "carbohydrates": ("Carbohydrates", "g"),
+    "dietary_fiber": ("  Dietary fiber", "g"),
+    "sugar": ("  Sugar", "g"),
+    "protein": ("Protein", "g"),
+}
+
+# How much milk Peet's uses in a latte by (size and temp)
+MILK_OZ = {
+    ("S", "hot"): 10, ("M", "hot"): 12, ("L", "hot"): 14,
+    ("S", "iced"): 5, ("M", "iced"): 7, ("L", "iced"): 10.5,
+}
+
+# What the user sees -> ingredient name in the database, value for Drink.milk
+MILK_OPTIONS = {
+    "2%": ("2% milk", "2%"),
+    "nonfat": ("Nonfat milk", "nonfat"),
+    "whole": ("Whole milk", "whole"),
+    "almond": ("Califia almond milk", "almond"),
+    "oat": ("Chobani barista oat milk", "oat"),
+    "ripple": ("Ripple barista milk", "ripple"),
+}
+
+# What the user sees -> ingredient name in the database
+SYRUP_OPTIONS = {
+    "vanilla (or any Monin flavor)": "Monin syrup",
+    "sugar-free vanilla": "Monin sugar-free syrup",
+    "simple syrup": "Peet's simple syrup",
+}
+PUREE_OPTIONS = {
+    "fruit puree": "Fruit puree",
+    "passion fruit puree": "Passion fruit puree",
+}
+SAUCE_OPTIONS = {
+    "caramel": "Caramel sauce",
+    "chocolate": "Chocolate sauce",
+    "white chocolate": "White chocolate sauce",
+}
+TOPPING_OPTIONS = {
+    "whipped cream": "Whipped cream",
+    "peppermint crunchies": "Peppermint crunchies",
+    "mint matcha dream top": "Mint matcha dream top",
+    "vanilla dream top": "Vanilla dream top",
+}
 
 def main():
     user = start()
@@ -78,7 +131,6 @@ def start():
                 else:
                     print("Username is not unique. Try again.\n")
     
-    # Handle bad input. Unlinke with a non-unique username, 
     # The user must re-run the program if they enter bad input initially
     else:
         print("Type Y or N next time.\n")
@@ -104,7 +156,7 @@ def main_menu(user):
         with SessionLocal() as session:
             # Do different things based on what the user wants
             if action == "diy":
-                make_diy_drink(session, user) # TBD
+                make_diy_drink(session, user)
             elif action == "menu":
                 show_menu(session)
             elif action == "fav":
@@ -158,16 +210,183 @@ def parse_choice(choice):
         return command
     return "drink"
 
-def show_menu(session): 
+def show_menu(session):
+    # Peet's drinks: each name once (there's a row per size/milk), A to Z
     names = session.query(Drink.name).filter_by(is_custom = False).distinct().order_by(Drink.name)
-    for (name,) in names: # unpacks tuples like ('Americano,')
-        print(f"{name}")
+    print("\nPeet's drinks:")
+    for (name,) in names: # unpacks tuples like ('Americano',)
+        print(f"    {name}")
 
-# Placeholder functions
+    # Community drinks: every user's saved DIY drinks, with who made them
+    # join(Drink.creator) connects each drink to the User who created it
+    community = (
+        session.query(Drink.name, User.username)
+        .join(Drink.creator)
+        .filter(Drink.is_custom == True)
+        .distinct()
+        .order_by(Drink.name, User.username)
+    )
+    print("\nCommunity drinks:")
+    found_any = False # stays False if nobody has saved a DIY drink yet
+    for name, username in community:
+        print(f"    {name} (by {username})")
+        found_any = True
+    if not found_any:
+        print("    None yet. Type DIY to make the first one!")
+    print()
+
+def ask_number(prompt, low, high):
+    # Keep asking until user types a whole number from low to high
+    while True:
+        answer = input(prompt).strip()
+        try:
+            number = int(answer)
+        except ValueError:
+            print(f"Please type a number from {low} to {high}")
+            continue
+        if low <= number <= high:
+            return number
+        print(f"Please type a number from {low} to {high}")
+    
+def choose_option(question, options, allow_none=True):
+    # Print a numbered list and return chosen option or None
+    print(question)
+
+    # Print each option with a number (none at the end)
+    for number, option in enumerate(options, start=1):
+        print(f"    {number}. {option}")
+    if allow_none:
+        print(f"    {len(options) + 1}. none")
+
+    # The highest valid number depends on whether "none" was shown
+    highest = len(options) + 1 if allow_none else len(options)
+
+    # ask_number keeps asking until the user types a number from 1 to highest
+    choice = ask_number("> ", 1, highest)
+
+    # Return none or option based on choice
+    if choice == len(options) + 1:
+        return None
+    return options[choice - 1]
+
 # Make DIY drinks
 def make_diy_drink(session, user):
-    print("Yay! Let’s go through some options (^з^)-☆... coming soon")
+    print("Yay! Let’s go through some options (^з^)-☆")
 
+    # Basics
+    temperature = choose_option("Hot or iced?", ["hot", "iced"], allow_none=False)
+    size = choose_option("What size?", ["S", "M", "L"], allow_none=False)
+
+    # Each ingredient category -> quantity
+    choices = {}
+
+    shots = ask_number("How many espresso shots? (0-6) ", 0, 6)
+    if shots > 0:
+        choices["Espresso Forte shot"] = shots
+
+    milk = choose_option("What milk?", list(MILK_OPTIONS))
+    milk_type = None
+    if milk is not None:
+        milk_name, milk_type = MILK_OPTIONS[milk]
+        choices[milk_name] = MILK_OZ[(size, temperature)]
+
+    # Pump-based ingredients: ask which one, then how many pumps
+    for question, options in [
+        ("What syrup?", SYRUP_OPTIONS),
+        ("What fruit puree?", PUREE_OPTIONS),
+        ("What sauce?", SAUCE_OPTIONS),
+    ]:
+        picked = choose_option(question, list(options))
+        if picked is not None:
+            pumps = ask_number("How many pumps? (1-8) ", 1, 8)
+            name = options[picked]
+            choices[name] = choices.get(name, 0) + pumps
+
+    # Toppings and add-ins
+    topping = choose_option("What topping?", list(TOPPING_OPTIONS))
+    if topping is not None:
+        choices[TOPPING_OPTIONS[topping]] = 1
+
+    add_in = choose_option("Add protein?", ["whey protein powder"])
+    if add_in is not None:
+        choices["Whey protein powder"] = ask_number("How many scoops? (1-3) ", 1, 3)
+
+    # Catch if the drink doesn't contain anything
+    if not choices:
+        print("A drink needs at least one ingredient. Let's try again later!\n")
+        return None
+
+    # Only named drinks get saved and shown on the menu
+    typed_name = input("Name your drink (leave blank to skip saving): ").strip()
+    drink_name = typed_name or f"{user.username}'s drink"
+
+    # Build the drink
+    drink = Drink(
+        name=drink_name,
+        temperature=temperature,
+        size=size,
+        milk=milk_type, 
+        is_custom=True,
+        created_by=user.id,
+    )
+    session.add(drink)
+
+    # Build its ingredient list
+    for ingredient_name, quantity in choices.items():
+        ingredient = session.query(Ingredient).filter_by(name=ingredient_name).first()
+        if ingredient is None:
+            print(f"Sorry, {ingredient_name} isn't in the database.")
+            session.rollback()
+            return None
+        drink.ingredients.append(
+            IngredientList(ingredient=ingredient, quantity=quantity, unit=ingredient.unit)
+        )
+
+    # Named custom drink is saved so everyone can see it on the menu
+    if typed_name:
+        session.commit()
+        print(f"\nSaved {drink.name}!")
+        print_nutrition(session, drink)
+        return drink
+
+    # Typing a blank name will show the nutrition, then undo so nothing is saved
+    print("\nNo name, so this drink wasn't saved or added to the menu.")
+    print_nutrition(session, drink)
+    session.rollback()
+    return drink
+   
+# Print a nutrition label for any drink (menu or DIY)
+def print_nutrition(session, drink):
+    nutrition = drink.nutrition()
+
+    # Header
+    print(f"\n=== {drink.name} ({drink.temperature}, {drink.size}) ===")
+    if nutrition["source"] == "official":
+        print("Peet's official nutrition")
+    else:
+        print("Estimated from ingredients")
+
+    # Ingredients, only for DIY drinks
+    if drink.is_custom:
+        print("\nIngredients:")
+        for line in drink.ingredients:
+            print(f"  {line.quantity:g} {line.unit} {line.ingredient.name}")
+
+    # Nutrients
+    print()
+    for key, (label, unit) in NUTRITION_LABELS.items():
+        value = nutrition[key]
+
+        # Peet's labels sometimes leave a value blank
+        if value is None:
+            print(f"{label:<16}{'—':>7}")
+        elif key in ("calories", "cals_from_fat"):
+            print(f"{label:<16}{value:>7.0f}")
+        else:
+            print(f"{label:<16}{value:>7.1f} {unit}")
+    print()
+
+# Placeholder functions
 # Show a user's favorite drinks
 def show_fav_drinks(session, user):
     print("Your favorite drinks!... coming soon")
