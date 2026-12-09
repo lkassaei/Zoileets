@@ -57,6 +57,26 @@ def test_choose_option_no_none_rejects_extra_number(monkeypatch):
     fake_input(monkeypatch, ["3", "1"])
     assert choose_option("Hot or iced?", ["hot", "iced"], allow_none=False) == "hot"
 
+def test_choose_option_prints_numbered_list(monkeypatch, capsys):
+    fake_input(monkeypatch, ["1"])
+    choose_option("What milk?", ["2%", "oat"])
+    out = capsys.readouterr().out
+
+    # Question first, then each option numbered from 1, then "none" last
+    assert out.splitlines() == [
+        "What milk?",
+        "    1. 2%",
+        "    2. oat",
+        "    3. none",
+    ]
+
+def test_choose_option_no_none_hides_none(monkeypatch, capsys):
+    fake_input(monkeypatch, ["1"])
+    choose_option("Hot or iced?", ["hot", "iced"], allow_none=False)
+    out = capsys.readouterr().out
+
+    assert "none" not in out
+
 # make_diy_drink
 def test_make_diy_drink(session, user, ingredients, monkeypatch, capsys):
     fake_input(monkeypatch, [
@@ -117,7 +137,7 @@ def test_milk_amount_depends_on_size_and_temp(session, user, ingredients, monkey
     assert milk_line.ingredient.name == "2% milk"
     assert milk_line.quantity == 10.5
 
-def test_blank_name_uses_default(session, user, ingredients, monkeypatch):
+def test_blank_name_is_not_saved(session, user, ingredients, monkeypatch, capsys):
     fake_input(monkeypatch, [
         "1",  # hot
         "1",  # S
@@ -131,7 +151,25 @@ def test_blank_name_uses_default(session, user, ingredients, monkeypatch):
         "",   # blank name
     ])
     drink = make_diy_drink(session, user)
+    out = capsys.readouterr().out
+
+    # Still shows nutrition under a placeholder name...
     assert drink.name == "zoe's drink"
+    assert "=== zoe's drink (hot, S) ===" in out
+    # ...but nothing is saved, so it can't show up on the menu
+    assert "wasn't saved" in out
+    assert session.query(Drink).count() == 0
+
+def test_same_name_twice_is_allowed(session, user, ingredients, monkeypatch):
+    # Answers for a 1-shot drink named "My Latte"
+    answers = ["1", "1", "1", "7", "4", "3", "4", "5", "2", "My Latte"]
+    fake_input(monkeypatch, answers)
+    make_diy_drink(session, user)
+    fake_input(monkeypatch, answers)
+    make_diy_drink(session, user)
+
+    # No numbers added: both drinks keep the name they were given
+    assert session.query(Drink).filter_by(name="My Latte").count() == 2
 
 
 # print_nutrition

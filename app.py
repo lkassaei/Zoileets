@@ -131,7 +131,6 @@ def start():
                 else:
                     print("Username is not unique. Try again.\n")
     
-    # Handle bad input. Unlinke with a non-unique username, 
     # The user must re-run the program if they enter bad input initially
     else:
         print("Type Y or N next time.\n")
@@ -211,10 +210,30 @@ def parse_choice(choice):
         return command
     return "drink"
 
-def show_menu(session): 
+def show_menu(session):
+    # Peet's drinks: each name once (there's a row per size/milk), A to Z
     names = session.query(Drink.name).filter_by(is_custom = False).distinct().order_by(Drink.name)
-    for (name,) in names: # unpacks tuples like ('Americano,')
-        print(f"{name}")
+    print("\nPeet's drinks:")
+    for (name,) in names: # unpacks tuples like ('Americano',)
+        print(f"    {name}")
+
+    # Community drinks: every user's saved DIY drinks, with who made them
+    # join(Drink.creator) connects each drink to the User who created it
+    community = (
+        session.query(Drink.name, User.username)
+        .join(Drink.creator)
+        .filter(Drink.is_custom == True)
+        .distinct()
+        .order_by(Drink.name, User.username)
+    )
+    print("\nCommunity drinks:")
+    found_any = False # stays False if nobody has saved a DIY drink yet
+    for name, username in community:
+        print(f"    {name} (by {username})")
+        found_any = True
+    if not found_any:
+        print("    None yet. Type DIY to make the first one!")
+    print()
 
 def ask_number(prompt, low, high):
     # Keep asking until user types a whole number from low to high
@@ -232,14 +251,20 @@ def ask_number(prompt, low, high):
 def choose_option(question, options, allow_none=True):
     # Print a numbered list and return chosen option or None
     print(question)
+
+    # Print each option with a number (none at the end)
     for number, option in enumerate(options, start=1):
         print(f"    {number}. {option}")
     if allow_none:
         print(f"    {len(options) + 1}. none")
 
-    highest = len(options) + 1 if allow_none else len(options) 
+    # The highest valid number depends on whether "none" was shown
+    highest = len(options) + 1 if allow_none else len(options)
+
+    # ask_number keeps asking until the user types a number from 1 to highest
     choice = ask_number("> ", 1, highest)
 
+    # Return none or option based on choice
     if choice == len(options) + 1:
         return None
     return options[choice - 1]
@@ -291,19 +316,22 @@ def make_diy_drink(session, user):
         print("A drink needs at least one ingredient. Let's try again later!\n")
         return None
 
-    drink_name = input("Name your drink: ").strip() or f"{user.username}'s drink"
+    # Only named drinks get saved and shown on the menu
+    typed_name = input("Name your drink (leave blank to skip saving): ").strip()
+    drink_name = typed_name or f"{user.username}'s drink"
 
-    # Build the drink and its ingredient list
+    # Build the drink
     drink = Drink(
         name=drink_name,
         temperature=temperature,
         size=size,
-        milk=milk_type,
+        milk=milk_type, 
         is_custom=True,
         created_by=user.id,
     )
     session.add(drink)
 
+    # Build its ingredient list
     for ingredient_name, quantity in choices.items():
         ingredient = session.query(Ingredient).filter_by(name=ingredient_name).first()
         if ingredient is None:
@@ -314,14 +342,21 @@ def make_diy_drink(session, user):
             IngredientList(ingredient=ingredient, quantity=quantity, unit=ingredient.unit)
         )
 
-    session.commit()
+    # Named custom drink is saved so everyone can see it on the menu
+    if typed_name:
+        session.commit()
+        print(f"\nSaved {drink.name}!")
+        print_nutrition(session, drink)
+        return drink
 
-    print(f"\nSaved {drink.name}!")
+    # Typing a blank name will show the nutrition, then undo so nothing is saved
+    print("\nNo name, so this drink wasn't saved or added to the menu.")
     print_nutrition(session, drink)
+    session.rollback()
     return drink
-
+   
+# Print a nutrition label for any drink (menu or DIY)
 def print_nutrition(session, drink):
-    # Print a nutrition label for any drink (menu or DIY)
     nutrition = drink.nutrition()
 
     # Header
