@@ -397,7 +397,12 @@ def show_fav_drinks(session, user):
 def order_drink(session, user, drink):
     # Get all unique sizes for this Peet's drink
     size_options = (
-        session.query(Drink.size).filter_by(name=drink.name, is_custom=False).distinct().order_by(Drink.size).all())
+    session.query(Drink.size)
+    .filter_by(name=drink.name)
+    .distinct()
+    .order_by(Drink.size)
+    .all()
+    )
 
     # Convert query results into a list of strings
     sizes = [size[0] for size in size_options]
@@ -418,8 +423,9 @@ def order_drink(session, user, drink):
     print(f"Ordering {drink.name} in a {size}! Thank you for coming to Peet's, {user.username}!")
 
 # Find a drink in menu by name
+# The custom flag is not set to false because once a drink has been created, users should be able to order it
 def find_drink_name(session, typed):
-    return session.query(Drink).filter_by(name=typed, is_custom=False).first()
+    return session.query(Drink).filter_by(name=typed).first()
                  
 if __name__ == "__main__":
     main()

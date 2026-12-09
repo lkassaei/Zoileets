@@ -30,7 +30,7 @@ def test_find_nonexistent_drink(session):
     assert result is None
 
 
-def test_find_drink_excludes_diy(session):
+def test_find_existing_diy_drink(session):
     user = User(username="lily", password="1234")
     session.add(user)
     session.commit()
@@ -48,7 +48,9 @@ def test_find_drink_excludes_diy(session):
 
     result = find_drink_name(session, "My Latte")
 
-    assert result is None
+    assert result is not None
+    assert result.name == "My Latte"
+    assert result.is_custom is True
 
 
 # -------------------------
@@ -74,7 +76,6 @@ def test_order_drink_shows_available_sizes(session, monkeypatch, capsys):
     session.add_all(drinks)
     session.commit()
 
-    # Choose medium
     monkeypatch.setattr("builtins.input", lambda _: "M")
 
     drink = find_drink_name(session, "Latte")
@@ -82,10 +83,14 @@ def test_order_drink_shows_available_sizes(session, monkeypatch, capsys):
 
     output = capsys.readouterr().out
 
-    assert "S" in output
-    assert "M" in output
-    assert "L" in output
-    assert output.count("M") == 2  # One in the list, one in confirmation
+    # Each size should appear in the available sizes list
+    size_lines = output.split("Available Sizes:")[1].split("Size:")[0]
+    sizes = size_lines.split()
+
+    assert sizes.count("S") == 1
+    assert sizes.count("M") == 1
+    assert sizes.count("L") == 1
+    assert "Ordering Latte in a M!" in output
 
 
 def test_order_drink_rejects_invalid_size(session, monkeypatch, capsys):
@@ -111,3 +116,42 @@ def test_order_drink_rejects_invalid_size(session, monkeypatch, capsys):
 
     assert "Please choose one of the available sizes." in output
     assert "Ordering Latte in a M!" in output
+
+
+def test_other_user_can_order_diy_drink(session, monkeypatch, capsys):
+    # Original creator
+    creator = User(username="lily", password="1234")
+
+    # Another customer
+    customer = User(username="zoe", password="5678")
+
+    session.add_all([creator, customer])
+    session.commit()
+
+    # Lily creates and saves a DIY drink
+    diy_drink = Drink(
+        name="Strawberry Matcha",
+        temperature="iced",
+        size="M",
+        milk="oat",
+        is_custom=True,
+        created_by=creator.id
+    )
+
+    session.add(diy_drink)
+    session.commit()
+
+    # Zoe searches for Lily's saved drink
+    result = find_drink_name(session, "Strawberry Matcha")
+
+    assert result is not None
+    assert result.name == "Strawberry Matcha"
+
+    # Zoe orders the drink
+    monkeypatch.setattr("builtins.input", lambda _: "M")
+
+    order_drink(session, customer, result)
+
+    output = capsys.readouterr().out
+
+    assert "Ordering Strawberry Matcha in a M!" in output
