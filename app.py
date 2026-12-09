@@ -1,5 +1,5 @@
 from database import SessionLocal
-from models import User, Drink, Ingredient, IngredientList
+from models import User, Drink, Ingredient, IngredientList, Favorite
 
 # Nutrient key -> label to print, unit in print order
 NUTRITION_LABELS = {
@@ -388,10 +388,111 @@ def print_nutrition(session, drink):
             print(f"{label:<16}{value:>7.1f} {unit}")
     print()
 
-# Placeholder functions
+
 # Show a user's favorite drinks
 def show_fav_drinks(session, user):
-    print("Your favorite drinks!... coming soon")
+    while True:
+        # Only get this user's favorites
+        favorites = (
+            session.query(Favorite)
+            .filter_by(user_id=user.id)
+            .all()
+        )
+
+        print("\nYour favorite drinks:")
+
+        # Handle case if no favorites
+        if not favorites:
+            print("You don't have any favorites yet!")
+        else:
+            # Display favorite drink
+            for number, favorite in enumerate(favorites, start=1):
+                drink = favorite.drink
+                print(f"    {number}. {drink.name} ({drink.temperature}, {drink.size})")
+
+        # Actions the user can do with their favorite
+        print("\nType add, order, edit, or back.")
+        choice = input("> ").strip().lower()
+
+        # Do the actions
+        if choice == "add":
+            add_favorite(session, user)
+
+        elif choice == "order":
+            if favorites:
+                number = ask_number("Which favorite would you like to order? ", 1, len(favorites))
+                order_drink(session, user, favorites[number - 1].drink)
+
+        elif choice == "edit":
+            if favorites:
+                edit_favorite(session, user, favorites)
+
+        elif choice == "back":
+            return
+
+        else:
+            print("Please type add, order, edit, or back.")
+
+# User wants to add a favorite drink
+def add_favorite(session, user):
+    name = input("What drink would you like to favorite? ").strip()
+
+    drink = find_drink_name(session, name)
+
+    # Drink must exist
+    if drink is None:
+        print("Drink not found. Try again!")
+        return
+
+    # Check whether this user already favorited this drink
+    existing = session.query(Favorite).filter_by(
+        user_id=user.id,
+        drink_id=drink.id
+    ).first()
+
+    if existing is not None:
+        print("This drink is already in your favorites!")
+        return
+
+    # Create new favorite
+    favorite = Favorite(user_id=user.id, drink_id=drink.id)
+    session.add(favorite)
+    session.commit()
+
+    print(f"{drink.name} was added to your favorites!")
+
+# User wants to edit their favorite drink
+def edit_favorite(session, user, favorites):
+    number = ask_number(
+        "Which favorite would you like to edit? ",
+        1,
+        len(favorites)
+    )
+
+    favorite = favorites[number - 1]
+
+    new_name = input("What drink would you like instead? ").strip()
+    new_drink = find_drink_name(session, new_name)
+
+    # New drink must exist
+    if new_drink is None:
+        print("Drink not found. Your favorite was not changed.")
+        return
+
+    # Don't allow duplicate favorites
+    existing = session.query(Favorite).filter_by(
+        user_id=user.id,
+        drink_id=new_drink.id
+    ).first()
+
+    if existing is not None:
+        print("That drink is already in your favorites!")
+        return
+
+    favorite.drink_id = new_drink.id
+    session.commit()
+
+    print(f"Favorite updated to {new_drink.name}!")
 
 # Order a drink
 def order_drink(session, user, drink):
