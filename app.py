@@ -396,6 +396,7 @@ def show_fav_drinks(session, user):
         favorites = (
             session.query(Favorite)
             .filter_by(user_id=user.id)
+            .order_by(Favorite.drink_id)
             .all()
         )
 
@@ -407,8 +408,9 @@ def show_fav_drinks(session, user):
         else:
             # Display favorite drink
             for number, favorite in enumerate(favorites, start=1):
+                # This prevents the app from displaying a size or temperature the user never selected
                 drink = favorite.drink
-                print(f"    {number}. {drink.name} ({drink.temperature}, {drink.size})")
+                print(f"    {number}. {drink.name}")
 
         # Actions the user can do with their favorite
         print("\nType add, order, edit, or back.")
@@ -422,10 +424,14 @@ def show_fav_drinks(session, user):
             if favorites:
                 number = ask_number("Which favorite would you like to order? ", 1, len(favorites))
                 order_drink(session, user, favorites[number - 1].drink)
+            else:
+                print("You don't have any favorite drinks to order! Add one first.")
 
         elif choice == "edit":
             if favorites:
                 edit_favorite(session, user, favorites)
+            else:
+                print("You don't have any favorite drinks to edit! Add one first.")
 
         elif choice == "back":
             return
