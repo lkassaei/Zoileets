@@ -1,5 +1,6 @@
 from database import SessionLocal
 from models import User, Drink, Ingredient, IngredientList, Favorite
+from sqlalchemy import func
 
 # Nutrient key -> label to print, unit in print order
 NUTRITION_LABELS = {
@@ -136,39 +137,40 @@ def start():
         print("Type Y or N next time.\n")
         return None
     return user
-
+    
 def main_menu(user):
-    # Loop to ask user what they want from main menu
     while True:
-        print("Type a drink name, DIY to make your own, menu to see drinks, fav to see your favorite drinks, or quit")
-        choice = input("> ").strip()
+        print("\n=== Peet's Menu ===")
+        print("1. Order a drink")
+        print("2. Make your own drink (DIY)")
+        print("3. View Peet's menu")
+        print("4. View favorite drinks")
+        print("5. Quit")
 
-        # Catch empty input
-        action = parse_choice(choice)
-        if action == "empty":
-            print("Please type something.\n")
-            continue
-        if action == "quit":
+        choice = ask_number("Choose an option (1-5): ", 1, 5)
+
+        if choice == 5:
             print("Bye! (^_^)/")
             break
-        
-        # Open session for database queries
+
         with SessionLocal() as session:
-            # Do different things based on what the user wants
-            if action == "diy":
-                make_diy_drink(session, user)
-            elif action == "menu":
-                show_menu(session)
-            elif action == "fav":
-                show_fav_drinks(session, user)
-            else:
-                drink = find_drink_name(session, choice)
+            if choice == 1:
+                name = input("Enter the drink name: ").strip()
+                drink = find_drink_name(session, name)
 
                 if drink is None:
-                    print(f'"{choice}" isn\'t on the menu. Try again or customize your own!\n')
-                    continue
+                    print("Drink not found. Try again or view the menu!")
                 else:
                     order_drink(session, user, drink)
+
+            elif choice == 2:
+                make_diy_drink(session, user)
+
+            elif choice == 3:
+                show_menu(session)
+
+            elif choice == 4:
+                show_fav_drinks(session, user)
 
 # Returns true if the username is unique in the database, false otherwise
 def verify_username(session, username):
@@ -412,32 +414,36 @@ def show_fav_drinks(session, user):
                 drink = favorite.drink
                 print(f"    {number}. {drink.name}")
 
-        # Actions the user can do with their favorite
-        print("\nType add, order, edit, or back.")
-        choice = input("> ").strip().lower()
+        print("\nWhat would you like to do?")
+        print("1. Add a favorite")
+        print("2. Order a favorite")
+        print("3. Edit a favorite")
+        print("4. Go back")
 
-        # Do the actions
-        if choice == "add":
+        choice = ask_number("Choose an option (1-4): ", 1, 4)
+
+        if choice == 1:
             add_favorite(session, user)
 
-        elif choice == "order":
+        elif choice == 2:
             if favorites:
-                number = ask_number("Which favorite would you like to order? ", 1, len(favorites))
+                number = ask_number(
+                    "Which favorite would you like to order? ",
+                    1,
+                    len(favorites)
+                )
                 order_drink(session, user, favorites[number - 1].drink)
             else:
                 print("You don't have any favorite drinks to order! Add one first.")
 
-        elif choice == "edit":
+        elif choice == 3:
             if favorites:
                 edit_favorite(session, user, favorites)
             else:
                 print("You don't have any favorite drinks to edit! Add one first.")
 
-        elif choice == "back":
+        elif choice == 4:
             return
-
-        else:
-            print("Please type add, order, edit, or back.")
 
 # User wants to add a favorite drink
 def add_favorite(session, user):
@@ -502,32 +508,21 @@ def edit_favorite(session, user, favorites):
 
 # Order a drink
 def order_drink(session, user, drink):
-    # Get all unique sizes for this Peet's drink
+    # Get all available sizes
     size_options = (
-    session.query(Drink.size)
-    .filter_by(name=drink.name)
-    .distinct()
-    .order_by(Drink.size)
-    .all()
+        session.query(Drink.size)
+        .filter_by(name=drink.name)
+        .distinct()
+        .order_by(Drink.size)
+        .all()
     )
 
-    # Convert query results into a list of strings
     sizes = [size[0] for size in size_options]
 
-    print("\nAvailable Sizes:")
-    for size in sizes:
-        print(f"    {size}")
+    # Let the user choose a size by number
+    size = choose_option("Choose a size:", sizes, allow_none=False)
 
-    # Make sure the user selects an available size
-    while True:
-        size = input("Size: ").strip()
-
-        if size in sizes:
-            break
-
-        print("Please choose one of the available sizes.")
-
-    # Each size is its own row with its own nutrition, so swap to the chosen size
+    # Find the matching drink row
     drink = find_drink_size(session, drink, size)
 
     print_nutrition(session, drink)
@@ -535,7 +530,12 @@ def order_drink(session, user, drink):
 
 # Find a drink in menu by name, user should be able to find any type
 def find_drink_name(session, typed):
-    return session.query(Drink).filter_by(name=typed).first()
+    # Ensure no case sensitivity
+    return (
+        session.query(Drink)
+        .filter(func.lower(Drink.name) == typed.strip().lower())
+        .first()
+    )
 
 # Find the version of a drink in the given size
 # Prefers the same temp and milk, then the default milk, then any row of that size

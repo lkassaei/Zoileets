@@ -98,9 +98,8 @@ def test_view_favorites(session, monkeypatch, capsys):
     session.add(Favorite(user_id=user.id, drink_id=drink.id))
     session.commit()
 
-    # View favorites, then return to the main menu
-    answers = iter(["back"])
-    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+    # Choose option 4 to go back
+    monkeypatch.setattr("builtins.input", lambda _: "4")
 
     show_fav_drinks(session, user)
 
@@ -113,12 +112,10 @@ def test_user_cannot_see_other_users_favorites(session, monkeypatch, capsys):
 
     drink = create_test_drink(session, "Latte")
 
-    # Only Zoe favorites this drink
     session.add(Favorite(user_id=zoe.id, drink_id=drink.id))
     session.commit()
 
-    answers = iter(["back"])
-    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+    monkeypatch.setattr("builtins.input", lambda _: "4")
 
     show_fav_drinks(session, lily)
 
@@ -126,6 +123,34 @@ def test_user_cannot_see_other_users_favorites(session, monkeypatch, capsys):
 
     assert "Latte" not in output
     assert "don't have any favorites" in output
+
+
+def test_order_without_favorites(session, monkeypatch, capsys):
+    user = create_test_user(session, "lily")
+
+    # Choose option 2, then option 4 to go back
+    answers = iter(["2", "4"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+
+    show_fav_drinks(session, user)
+
+    output = capsys.readouterr().out
+
+    assert "don't have any favorite drinks to order" in output
+
+
+def test_edit_without_favorites(session, monkeypatch, capsys):
+    user = create_test_user(session, "lily")
+
+    # Choose option 3, then option 4 to go back
+    answers = iter(["3", "4"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+
+    show_fav_drinks(session, user)
+
+    output = capsys.readouterr().out
+
+    assert "don't have any favorite drinks to edit" in output
 
 
 # EDIT FAVORITE TESTS
@@ -139,14 +164,11 @@ def test_edit_favorite(session, monkeypatch):
     session.add(favorite)
     session.commit()
 
+    # First input selects favorite 1, second enters new drink name
     answers = iter(["1", "Americano"])
     monkeypatch.setattr("builtins.input", lambda _: next(answers))
 
-    edit_favorite(
-        session,
-        user,
-        [favorite]
-    )
+    edit_favorite(session, user, [favorite])
 
     assert favorite.drink_id == new_drink.id
 
@@ -162,14 +184,18 @@ def test_edit_favorite_to_existing_favorite(session, monkeypatch, capsys):
     ])
     session.commit()
 
-    favorites = session.query(Favorite).filter_by(user_id=user.id).all()
+    favorites = (
+        session.query(Favorite)
+        .filter_by(user_id=user.id)
+        .order_by(Favorite.drink_id)
+        .all()
+    )
 
     answers = iter(["1", "Americano"])
     monkeypatch.setattr("builtins.input", lambda _: next(answers))
 
     edit_favorite(session, user, favorites)
 
-    # The original favorite should not have changed
     assert favorites[0].drink_id == latte.id
     assert "already in your favorites" in capsys.readouterr().out
 
@@ -207,10 +233,54 @@ def test_order_favorite(session, monkeypatch):
 
     monkeypatch.setattr("app.order_drink", fake_order_drink)
 
-    answers = iter(["order", "1", "back"])
+    # Option 2 = order, 1 = first favorite, 4 = back
+    answers = iter(["2", "1", "4"])
     monkeypatch.setattr("builtins.input", lambda _: next(answers))
 
     show_fav_drinks(session, user)
 
     assert len(ordered_drinks) == 1
     assert ordered_drinks[0].id == drink.id
+
+
+# ADD FAVORITE THROUGH MENU
+
+def test_add_favorite_through_menu(session, monkeypatch):
+    user = create_test_user(session, "lily")
+    drink = create_test_drink(session, "Latte")
+
+    # Option 1 = add, then enter drink name, then option 4 = back
+    answers = iter(["1", "Latte", "4"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+
+    show_fav_drinks(session, user)
+
+    favorite = session.query(Favorite).filter_by(
+        user_id=user.id,
+        drink_id=drink.id
+    ).first()
+
+    assert favorite is not None
+
+
+# EDIT FAVORITE THROUGH MENU
+
+def test_edit_favorite_through_menu(session, monkeypatch):
+    user = create_test_user(session, "lily")
+    latte = create_test_drink(session, "Latte")
+    americano = create_test_drink(session, "Americano")
+
+    session.add(Favorite(user_id=user.id, drink_id=latte.id))
+    session.commit()
+
+    # Option 3 = edit, 1 = first favorite, enter new name, 4 = back
+    answers = iter(["3", "1", "Americano", "4"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+
+    show_fav_drinks(session, user)
+
+    favorite = session.query(Favorite).filter_by(
+        user_id=user.id
+    ).first()
+
+    assert favorite.drink_id == americano.id
