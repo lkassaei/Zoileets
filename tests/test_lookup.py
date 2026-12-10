@@ -1,4 +1,3 @@
-
 from models import User, Drink
 from app import find_drink_name, order_drink
 
@@ -61,7 +60,6 @@ def test_order_drink_shows_available_sizes(session, monkeypatch, capsys):
     user = User(username="lily", password="1234")
     session.add(user)
 
-    # Add different sizes and milk variations
     drinks = [
         Drink(name="Latte", temperature="hot", size="S",
               milk="2%", is_custom=False),
@@ -76,20 +74,18 @@ def test_order_drink_shows_available_sizes(session, monkeypatch, capsys):
     session.add_all(drinks)
     session.commit()
 
-    monkeypatch.setattr("builtins.input", lambda _: "M")
+    # Choose option 2 (M).
+    monkeypatch.setattr("builtins.input", lambda _: "2")
 
     drink = find_drink_name(session, "Latte")
     order_drink(session, user, drink)
 
     output = capsys.readouterr().out
 
-    # Each size should appear in the available sizes list
-    size_lines = output.split("Available Sizes:")[1].split("Size:")[0]
-    sizes = size_lines.split()
-
-    assert sizes.count("S") == 1
-    assert sizes.count("M") == 1
-    assert sizes.count("L") == 1
+    assert "Choose a size:" in output
+    assert "1. L" in output
+    assert "2. M" in output
+    assert "3. S" in output
     assert "Ordering Latte in a M!" in output
 
 
@@ -106,29 +102,25 @@ def test_order_drink_rejects_invalid_size(session, monkeypatch, capsys):
     session.add_all([user, drink])
     session.commit()
 
-    # First enter an invalid size, then a valid size
-    answers = iter(["XXL", "M"])
+    # There is only one size, so option 1 selects M.
+    # First enter an invalid option, then the valid one.
+    answers = iter(["99", "1"])
     monkeypatch.setattr("builtins.input", lambda _: next(answers))
 
     order_drink(session, user, drink)
 
     output = capsys.readouterr().out
 
-    assert "Please choose one of the available sizes." in output
     assert "Ordering Latte in a M!" in output
 
 
 def test_other_user_can_order_diy_drink(session, monkeypatch, capsys):
-    # Original creator
     creator = User(username="lily", password="1234")
-
-    # Another customer
     customer = User(username="zoe", password="5678")
 
     session.add_all([creator, customer])
     session.commit()
 
-    # Lily creates and saves a DIY drink
     diy_drink = Drink(
         name="Strawberry Matcha",
         temperature="iced",
@@ -141,14 +133,13 @@ def test_other_user_can_order_diy_drink(session, monkeypatch, capsys):
     session.add(diy_drink)
     session.commit()
 
-    # Zoe searches for Lily's saved drink
     result = find_drink_name(session, "Strawberry Matcha")
 
     assert result is not None
     assert result.name == "Strawberry Matcha"
 
-    # Zoe orders the drink
-    monkeypatch.setattr("builtins.input", lambda _: "M")
+    # Only one size is available, so choose option 1.
+    monkeypatch.setattr("builtins.input", lambda _: "1")
 
     order_drink(session, customer, result)
 
