@@ -221,19 +221,18 @@ def show_menu(session):
     for (name,) in names: # unpacks tuples like ('Americano',)
         print(f"    {name}")
 
-    # Community drinks: every user's saved DIY drinks, with who made them
-    # join(Drink.creator) connects each drink to the User who created it
+    # Community drinks: every user's saved DIY drinks, A to Z
+    # Names already start with the creator's username (e.g. "zoe's latte")
     community = (
-        session.query(Drink.name, User.username)
-        .join(Drink.creator)
+        session.query(Drink.name)
         .filter(Drink.is_custom == True)
         .distinct()
-        .order_by(Drink.name, User.username)
+        .order_by(Drink.name)
     )
     print("\nCommunity drinks:")
     found_any = False # stays False if nobody has saved a DIY drink yet
-    for name, username in community:
-        print(f"    {name} (by {username})")
+    for (name,) in community:
+        print(f"    {name}")
         found_any = True
     if not found_any:
         print("    None yet. Type DIY to make the first one!")
@@ -321,8 +320,9 @@ def make_diy_drink(session, user):
         return None
 
     # Only named drinks get saved and shown on the menu
-    typed_name = input("Name your drink (leave blank to skip saving): ").strip()
-    drink_name = typed_name or f"{user.username}'s drink"
+    # Saved names always start with the username, e.g. "zoe67's latte"
+    full_name = ask_diy_name(session, user)
+    drink_name = full_name or f"{user.username}'s drink"
 
     # Build the drink
     drink = Drink(
@@ -347,7 +347,7 @@ def make_diy_drink(session, user):
         )
 
     # Named custom drink is saved so everyone can see it on the menu
-    if typed_name:
+    if full_name:
         session.commit()
         print(f"\nSaved {drink.name}!")
         print_nutrition(session, drink)
@@ -358,7 +358,35 @@ def make_diy_drink(session, user):
     print_nutrition(session, drink)
     session.rollback()
     return drink
-   
+
+# Ask for a DIY drink name and put the username in front of it
+# Returns the full name ("username's latte"), or None if the user left it blank
+def ask_diy_name(session, user):
+    prefix = f"{user.username}'s "
+    while True:
+        typed_name = input("Name your drink (leave blank to skip saving): ").strip()
+        if not typed_name:
+            return None
+
+        # Don't double the prefix if the user already typed "username's latte"
+        if (typed_name + " ").lower().startswith(prefix.lower()):
+            typed_name = typed_name[len(prefix):].strip()
+            if not typed_name:
+                print("Please type a name after your username.")
+                continue
+        full_name = prefix + typed_name
+
+        # The name must not match any drink already in the database (ignoring case)
+        if diy_name_taken(session, full_name):
+            print(f'"{full_name}" already exists. Pick a different name.')
+            continue
+        return full_name
+
+# Returns True if any drink already has this name (ignoring case)
+def diy_name_taken(session, name):
+    match = session.query(Drink).filter(func.lower(Drink.name) == name.lower()).first()
+    return match is not None
+
 # Print a nutrition label for any drink (menu or DIY)
 def print_nutrition(session, drink):
     nutrition = drink.nutrition()
