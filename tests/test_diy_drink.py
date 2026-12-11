@@ -93,14 +93,14 @@ def test_make_diy_drink(session, user, ingredients, monkeypatch, capsys):
     ])
     drink = make_diy_drink(session, user)
 
-    assert drink.name == "My Latte"
+    assert drink.name == "zoe's My Latte"
     assert drink.temperature == "hot"
     assert drink.size == "M"
     assert drink.milk == "2%"
     assert drink.is_custom
     assert drink.created_by == user.id
     assert drink.computed_nutrition()["calories"] == 2 * 10 + 12 * 15 + 2 * 30  # 260
-    assert "Saved My Latte!" in capsys.readouterr().out
+    assert "Saved zoe's My Latte!" in capsys.readouterr().out
 
 def test_all_none_saves_nothing(session, user, ingredients, monkeypatch, capsys):
     fake_input(monkeypatch, [
@@ -160,16 +160,62 @@ def test_blank_name_is_not_saved(session, user, ingredients, monkeypatch, capsys
     assert "wasn't saved" in out
     assert session.query(Drink).count() == 0
 
-def test_same_name_twice_is_allowed(session, user, ingredients, monkeypatch):
-    # Answers for a 1-shot drink named "My Latte"
-    answers = ["1", "1", "1", "7", "4", "3", "4", "5", "2", "My Latte"]
-    fake_input(monkeypatch, answers)
-    make_diy_drink(session, user)
-    fake_input(monkeypatch, answers)
+# Answers for a 1-shot drink, up to (not including) the name
+ONE_SHOT = ["1", "1", "1", "7", "4", "3", "4", "5", "2"]
+
+def test_name_gets_username_prefix(session, user, ingredients, monkeypatch):
+    fake_input(monkeypatch, ONE_SHOT + ["latte"])
+    drink = make_diy_drink(session, user)
+
+    assert drink.name == "zoe's latte"
+    assert session.query(Drink).filter_by(name="zoe's latte").count() == 1
+
+def test_typed_prefix_is_not_doubled(session, user, ingredients, monkeypatch):
+    fake_input(monkeypatch, ONE_SHOT + ["Zoe's latte"])
+    drink = make_diy_drink(session, user)
+
+    assert drink.name == "zoe's latte"
+
+def test_duplicate_name_asks_again(session, user, ingredients, monkeypatch, capsys):
+    fake_input(monkeypatch, ONE_SHOT + ["latte"])
     make_diy_drink(session, user)
 
-    # No numbers added: both drinks keep the name they were given
-    assert session.query(Drink).filter_by(name="My Latte").count() == 2
+    # Same name again (different case) is rejected, then a new name works
+    fake_input(monkeypatch, ONE_SHOT + ["LATTE", "mocha"])
+    drink = make_diy_drink(session, user)
+
+    assert '"zoe\'s LATTE" already exists' in capsys.readouterr().out
+    assert drink.name == "zoe's mocha"
+    assert session.query(Drink).count() == 2
+
+def test_duplicate_name_then_blank_saves_nothing(session, user, ingredients, monkeypatch):
+    fake_input(monkeypatch, ONE_SHOT + ["latte"])
+    make_diy_drink(session, user)
+
+    fake_input(monkeypatch, ONE_SHOT + ["latte", ""])
+    make_diy_drink(session, user)
+
+    assert session.query(Drink).count() == 1
+
+def test_different_users_can_use_same_name(session, user, ingredients, monkeypatch):
+    lily = User(username="lily", password="pw")
+    session.add(lily)
+    session.commit()
+
+    fake_input(monkeypatch, ONE_SHOT + ["latte"])
+    make_diy_drink(session, user)
+    fake_input(monkeypatch, ONE_SHOT + ["latte"])
+    make_diy_drink(session, lily)
+
+    names = {d.name for d in session.query(Drink)}
+    assert names == {"zoe's latte", "lily's latte"}
+
+def test_prefix_alone_asks_again(session, user, ingredients, monkeypatch, capsys):
+    fake_input(monkeypatch, ONE_SHOT + ["zoe's", "latte"])
+    drink = make_diy_drink(session, user)
+
+    assert "Please type a name after your username." in capsys.readouterr().out
+    assert drink.name == "zoe's latte"
 
 
 # print_nutrition
@@ -181,7 +227,7 @@ def test_print_nutrition_diy(session, user, ingredients, monkeypatch, capsys):
     print_nutrition(session, drink)
     out = capsys.readouterr().out
 
-    assert "=== My Latte (hot, M) ===" in out
+    assert "=== zoe's My Latte (hot, M) ===" in out
     assert "Estimated from ingredients" in out
     assert "12 oz 2% milk" in out
     assert "260" in out   # calories
